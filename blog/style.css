@@ -101,12 +101,6 @@ article figure:first-of-type img {
     object-fit: cover;
 }
 
-article figure.small img {
-    width: 60%;
-    display: block;
-    margin: 0 auto;
-}
-
 article figure.compare {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -226,20 +220,19 @@ article figcaption a {
 }
 
 .layout-notebook article p {
-    margin-bottom: 0.6rem;
-    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    line-height: 1.7;
 }
 
 .layout-notebook article figure {
-    margin: 0 0 1rem;
+    margin: 0 0 1.25rem;
 }
 
 .layout-notebook article figure img {
-    width: 100%;
-    max-width: 220px;
-    aspect-ratio: auto;
     display: block;
-    margin: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
 }
 
 @media (max-width: 480px) {
