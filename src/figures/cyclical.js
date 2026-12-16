@@ -1,5 +1,5 @@
-import { DIM, INK, LINE, TAU, clamp, dot, ease, label, mix, path, ring } from './kit/draw.js';
-import { createPlayer } from './kit/sound.js';
+import { DIM, INK, LINE, TAU, dot, ease, label, mix, path, ring } from './kit/draw.js';
+import { createTransport } from './kit/transport.js';
 
 export const about = {
   label: 'A triangle of three notes stepping round a circle of twelve, with a ring of slots for the loop',
@@ -101,58 +101,30 @@ export default ({ card }) => {
     for (loop = null; !loop; seed++) loop = findLoop(chords, length, seed);
   };
   search();
-  let pos = 0;
-  let last = null;
-  let origin = 0;
-  let audioStart = 0;
-  let scheduled = 0;
-  const player = createPlayer((until) => {
-    for (; ; scheduled++) {
-      const when = audioStart + (scheduled - origin) * SECONDS;
-      if (when >= until) return;
-      loop[scheduled % loop.length].forEach((n) =>
+  const transport = createTransport(
+    () => SECONDS,
+    (beat, when, player) =>
+      loop[beat % loop.length].forEach((n) =>
         player.note(440 * 2 ** ((n - 69) / 12), when, SECONDS * 1.2, { gain: 0.1, type: 'triangle' }),
-      );
-    }
-  });
-  const place = (t) => {
-    if (player.playing) pos = origin + (player.time - audioStart) / SECONDS;
-    else {
-      if (last !== null) pos += clamp(t - last, 0, 0.1) / SECONDS;
-      last = t;
-    }
-    return pos;
-  };
+      ),
+  );
+  const { player } = transport;
+  let shownAt = 0;
   return {
     set(id, value) {
-      if (id === 'play') {
-        if (player.playing) player.stop();
-        else {
-          player.start();
-          origin = Math.ceil(pos);
-          audioStart = player.time + 0.1 + (origin - pos) * SECONDS;
-          scheduled = origin;
-          last = null;
-        }
-        return;
-      }
+      if (id === 'play') return transport.toggle();
       if (id === 'length') length = Number(value);
       else seed++;
       search();
-      pos = 0;
-      origin = 0;
-      if (player.playing) {
-        audioStart = player.time + 0.1;
-        scheduled = 0;
-      }
+      transport.jump(0);
     },
     read() {
-      const i = Math.floor(pos) % loop.length;
+      const i = Math.floor(shownAt) % loop.length;
       return `${player.playing ? 'Playing' : 'Chord'} ${i + 1} of ${loop.length}, ${quality(loop[i])}`;
     },
     draw(g, w, h, t, accent) {
       if (!card) player.watch(g.canvas);
-      const p = place(t);
+      const p = (shownAt = transport.at(t));
       const n = loop.length;
       const i = Math.floor(p) % n;
       const u = ease((p - Math.floor(p) - 0.6) / 0.4);
