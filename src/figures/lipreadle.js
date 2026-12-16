@@ -1,4 +1,4 @@
-import { DIM, INK, LINE, clamp, ease, label, mix, path } from './kit/draw.js';
+import { DIM, INK, clamp, ease, label, mix, path } from './kit/draw.js';
 
 export const about = {
   label: 'A drawn mouth moving through the mouth shapes of a word, with three words to choose from',

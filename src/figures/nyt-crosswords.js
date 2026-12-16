@@ -137,7 +137,7 @@ export default ({ card }) => {
             g.fillRect(x + 1, y + 1, cell - 2, cell - 2);
             continue;
           }
-          if (flagged.has(r * N + c)) {
+          if (!card && flagged.has(r * N + c)) {
             g.globalAlpha = 0.35;
             g.fillStyle = accent;
             g.fillRect(x + 1, y + 1, cell - 2, cell - 2);

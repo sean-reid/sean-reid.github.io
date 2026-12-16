@@ -1,4 +1,4 @@
-import { DIM, INK, LINE, clamp, label, rnd, still } from './kit/draw.js';
+import { INK, LINE, clamp, label, rnd, still } from './kit/draw.js';
 
 export const about = {
   label: 'A five by five crossword grid being filled by a search that backs up when a word fails',

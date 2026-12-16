@@ -1,4 +1,4 @@
-import { DIM, FONT, INK, LINE, clamp, ease, path } from './kit/draw.js';
+import { DIM, FONT, LINE, clamp, ease, path } from './kit/draw.js';
 import { WORDS } from './kit/words.js';
 
 export const about = {

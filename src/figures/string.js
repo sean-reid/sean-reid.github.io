@@ -1,4 +1,4 @@
-import { DIM, INK, LINE, TAU, clamp, dot, path } from './kit/draw.js';
+import { DIM, INK, LINE, TAU, dot, path } from './kit/draw.js';
 
 export const about = {
   label: 'A heart drawn with straight chords between pins on a circle',
