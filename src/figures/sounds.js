@@ -4,7 +4,7 @@ import { createTransport } from './kit/transport.js';
 export const about = {
   label: 'A line of terrain with notes rising from it as a dot sweeps along',
   caption:
-    'The line is the terrain of the biome, using its base height and height variation. Each beat a note rises from it, drawn from that biome’s scale. Speed moves the tempo between the least and most the biome allows.',
+    'The line is the terrain of the biome, using its base height and height variation. Each beat a note rises from it, drawn from the scale of that biome. Speed moves the tempo between the least and most the biome allows.',
   controls: [
     {
       id: 'biome',
