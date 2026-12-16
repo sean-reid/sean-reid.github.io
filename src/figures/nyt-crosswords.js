@@ -133,7 +133,7 @@ export default ({ card }) => {
         for (let c = 0; c < N; c++) {
           const [x, y] = [x0 + c * cell, y0 + r * cell];
           if (shown[r][c]) {
-            g.fillStyle = card ? DIM : '#4a514b';
+            g.fillStyle = DIM;
             g.fillRect(x + 1, y + 1, cell - 2, cell - 2);
             continue;
           }

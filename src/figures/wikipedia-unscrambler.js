@@ -5,7 +5,7 @@ export const about = {
   caption:
     'Every word is shuffled the way the game shuffles it, letter by letter. The range undoes the shuffle one swap at a time.',
   height: 320,
-  controls: [{ id: 'amount', type: 'range', label: 'Scramble', min: 0, max: 100, step: 1, value: 100 }],
+  controls: [{ id: 'amount', type: 'range', label: 'Readable', min: 0, max: 100, step: 1, value: 0 }],
 };
 
 const SENTENCE = 'Mount Everest is the highest mountain above sea level';
@@ -56,7 +56,7 @@ export default ({ card }) => {
   };
   return {
     set(id, value) {
-      amount = value / 100;
+      amount = 1 - value / 100;
     },
     read() {
       const readable = words.filter(({ word, swaps }) => {

@@ -9,7 +9,7 @@ export const about = {
 
 const PINS = 100;
 const GRID = 72;
-const MAX = 1400;
+const MAX = 1200;
 const OPACITY = 0.14;
 const SKIP = 8;
 

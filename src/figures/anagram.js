@@ -117,7 +117,10 @@ export default ({ card }) => {
       );
       if (!answer) {
         [...text].forEach((c, i) => {
-          if (c !== ' ') label(g, '-', left(text.length) + (i + 0.5) * pitch, bottom, { size, color: DIM });
+          if (c === ' ') return;
+          g.globalAlpha = 0.45 + 0.35 * Math.sin(t * 2 + i * 0.6);
+          label(g, '-', left(text.length) + (i + 0.5) * pitch, bottom, { size, color: DIM });
+          g.globalAlpha = 1;
         });
         return;
       }
