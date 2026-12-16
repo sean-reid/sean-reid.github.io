@@ -19,8 +19,8 @@ src/data/        site.json: name, bio, links, project groups, featured projects
                  publications.json: one entry per paper, in display order
 src/posts/       One HTML article per project, without the page around it
 src/pages/       Pages, the feed, the sitemap, and the search index
-src/figures/     The canvas drawing for each paper and project
-src/components/  Figure and search
+src/figures/     The drawing and interactive figure for each paper and project
+src/components/  Figures and search
 src/styles/      Site and post styles
 public/          Files served as they are: images, favicons, CNAME
 tests/           Playwright tests
@@ -30,14 +30,15 @@ scripts/         check-site.js: links and images in dist/; screenshot.cjs: captu
 ## Add a project
 
 1. Write the article in `src/posts/<slug>.html`. Math goes between `\(` and `\)`, or `\[` and `\]`, and is typeset during the build.
-2. Add an entry to `src/data/posts.json`. `layout` is `note`, `notebook`, `visual`, or `flagship`.
-3. For a screenshot, add the site to `scripts/screenshot.cjs` and run `npm run screenshot -- <slug>`. It needs `cwebp` on the path.
+2. Add an entry to `src/data/posts.json`.
+3. Draw it in `src/figures/<slug>.js`. The module draws the card on the projects page and the interactive figure in the post; `src/figures/kakeya.js` is a short example.
+4. For a link preview, add the site to `scripts/screenshot.cjs` and run `npm run screenshot -- <slug>`. It needs `cwebp` on the path.
 
-To give a project a drawing on the projects page, add a function under its slug in `src/figures/projects.js` and list the slug under `drawn` in `site.json`.
+A post with a `flagship` field opens on its drawing, and takes its figures from comments in the article: `<!-- play name -->` for `src/figures/name.js`, `<!-- scrolly name -->` for `src/figures/scrolly/name.js`.
 
 ## Add a paper
 
-Add an entry to `src/data/publications.json`. `figure` names a drawing in `src/figures/papers.js`, and the homepage card points at the first link.
+Add an entry to `src/data/publications.json`. `figure` names a drawing in `src/figures/`, and `post` is the page that its cards open.
 
 ## Checks
 

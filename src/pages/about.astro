@@ -4,20 +4,22 @@ import site from '../data/site.json';
 
 const href = (label: string) => site.links.find((l) => l.label === label)!.href;
 ---
-<Base title="About" description="Sean Reid is a software engineer with a math background.">
+<Base title="About" description="Sean Reid is a cloud engineer who writes software, proofs, piano music and poems.">
   <div class="page">
     <header>
       <img src="/img/portrait.webp" width="480" height="600" alt="Sean Reid outdoors, with misty mountains behind" />
       <h1>About</h1>
     </header>
     <div class="prose">
-      <p>I'm a software engineer with a math background. I studied optical engineering at the University of Rochester and graduated in 2016.</p>
+      <p>I'm a cloud engineer. I've liked programming since I was a kid with a TRS-80, and later a graphing calculator that I wrote games for.</p>
+      <p>I studied optical engineering at the University of Rochester, worked at its laser lab and then on test robots, and moved from hardware to the cloud after running a homelab taught me Linux. Most of what's here I build in my own time.</p>
       <h2>Mathematics</h2>
-      <p>Ten years after that degree I went back to class, taking an introduction to proofs at San Jose State through Open University. My <a href="/publications.html">two papers</a> are in logic and combinatorics, and both are formalized in Lean 4.</p>
+      <p>In 2026, ten years after that degree, I went back to class at San Jose State through Open University. The first course was an introduction to proofs, and an independent study alongside it became <a href="/blog/presburger-powers.html">a paper in logic</a>. <a href="/blog/square-achievement.html">My other paper</a> settles who wins a game played with squares. Both are formalized in Lean 4.</p>
       <div class="music">
         <div>
           <h2>Music and poetry</h2>
-          <p>My music is on <a href={href('Bandcamp')}>Bandcamp</a>, and my poems have <a href={href('Poetry')}>a site of their own</a>.</p>
+          <p>I trained as a classical trombonist, then played jazz. For the last ten years I've mostly improvised and recorded at a secondhand Yamaha P95, usually an album or one long piece a month. My influences are jazz, Cage, Feldman, Nancarrow, Ligeti and Xenakis. The recordings are on <a href={href('Bandcamp')}>Bandcamp</a>.</p>
+          <p>I write <a href={href('Poetry')}>poems</a> the same way, hearing the words as notes and the meter as rhythm.</p>
         </div>
         <img src="/img/piano-small.webp" width="540" height="700" loading="lazy" alt="Sean Reid playing a keyboard under redwood trees" />
       </div>
