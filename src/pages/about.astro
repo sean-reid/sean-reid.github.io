@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+
+const href = (label: string) => site.links.find((l) => l.label === label)!.href;
+---
+<Base title="About" description="Sean Reid is a software engineer with a math background.">
+  <div class="page">
+    <header>
+      <img src="/img/portrait.webp" width="480" height="600" alt="Sean Reid outdoors, with misty mountains behind" />
+      <h1>About</h1>
+    </header>
+    <div class="prose">
+      <p>I'm a software engineer with a math background. I studied optical engineering at the University of Rochester and graduated in 2016.</p>
+      <h2>Mathematics</h2>
+      <p>Ten years after that degree I went back to class, taking an introduction to proofs at San Jose State through Open University. My <a href="/publications.html">two papers</a> are in logic and combinatorics, and both are formalized in Lean 4.</p>
+      <div class="music">
+        <div>
+          <h2>Music and poetry</h2>
+          <p>My music is on <a href={href('Bandcamp')}>Bandcamp</a>, and my poems have <a href={href('Poetry')}>a site of their own</a>.</p>
+        </div>
+        <img src="/img/piano-small.webp" width="540" height="700" loading="lazy" alt="Sean Reid playing a keyboard under redwood trees" />
+      </div>
+      <h2>Elsewhere</h2>
+      <p class="links"><a href={href('Mathstodon')}>Mathstodon</a><a href={href('GitHub')}>GitHub</a><a href={href('Coffee')}>Buy me a coffee</a></p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { width: min(760px, 100% - 40px); margin-inline: auto; padding-block: 56px 110px; }
+  header { display: flex; align-items: center; gap: 26px; margin-bottom: 34px; }
+  header img { width: 112px; height: auto; border-radius: 4px; }
+  .music { display: grid; grid-template-columns: 1fr 200px; gap: 36px; align-items: start; margin-top: 52px; }
+  .music h2 { margin-top: 0; }
+  .music img { border-radius: 4px; }
+  @media (max-width: 560px) { header img { width: 88px; } .music { grid-template-columns: 1fr 116px; gap: 20px; } }
+</style>

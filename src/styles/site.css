@@ -1,0 +1,65 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0d0c;
+  --ink: #f1f3ee;
+  --soft: #d3d7ce;
+  --mid: #a9aea6;
+  --line: #2a2e2b;
+  --accent: #f1f3ee;
+  --sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --serif: 'STIX Two Text Variable', Georgia, serif;
+}
+*, ::before, ::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); }
+h1, h2, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+canvas { display: block; width: 100%; height: 240px; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+button, input { font: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+h1, h2 { font-family: var(--sans); font-weight: 500; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6.4vw, 84px); letter-spacing: -0.035em; line-height: 1.03; }
+h2 { font-size: clamp(25px, 2.8vw, 36px); letter-spacing: -0.02em; line-height: 1.14; }
+p { text-wrap: pretty; }
+
+.wrap, .bar { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 20px; top: 10px; z-index: 5; background: var(--ink); color: var(--bg); padding: 8px 14px; }
+.subject { color: var(--accent); font-weight: 500; }
+
+.bar { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; font-size: 16px; }
+.bar a, .bar button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; }
+.bar b { font-weight: 600; white-space: nowrap; }
+.bar div { display: flex; gap: clamp(12px, 3vw, 30px); color: var(--mid); }
+.bar div a:hover, .bar [aria-current] { color: var(--ink); }
+.bar button { width: 44px; margin-right: -12px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.bar svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+
+footer { border-top: 1px solid var(--line); padding-block: 24px 40px; color: var(--mid); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+footer a { display: inline-flex; min-height: 44px; align-items: center; }
+
+.hero { position: relative; min-height: min(820px, 94svh); margin-top: -72px; display: flex; align-items: flex-end; overflow: hidden; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .wrap { position: relative; padding-block: 130px 60px; }
+
+.prose { font: 20px/1.62 var(--serif); color: #dfe2da; }
+.prose h1, .prose h2 { color: var(--ink); }
+.prose h2 { margin: 52px 0 14px; }
+.prose p + p { margin-top: 16px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.links a { display: inline-flex; min-height: 44px; align-items: center; }
+.pill { min-height: 44px; padding: 0 20px; border: 1px solid #626862; border-radius: 22px; background: none; color: var(--ink); cursor: pointer; }
+.pill:hover { background: var(--ink); color: var(--bg); }
+
+#search { width: min(620px, 100% - 32px); max-height: min(640px, 100dvh - 32px); margin: 8vh auto auto; padding: 0; border: 1px solid #3a403b; border-radius: 12px; background: #141715; color: var(--ink); }
+#search::backdrop { background: rgb(5 6 6 / 0.72); }
+#search form { display: flex; position: sticky; top: 0; background: #141715; border-bottom: 1px solid var(--line); }
+#search input { flex: 1; min-height: 60px; padding-inline: 20px; border: 0; outline-offset: -2px; background: none; color: var(--ink); font-size: 19px; }
+#search button { padding-inline: 18px; border: 0; background: none; color: var(--mid); cursor: pointer; }
+#search li a { display: block; padding: 12px 20px; text-decoration: none; color: var(--mid); line-height: 1.45; }
+#search li a:is(:hover, :focus) { background: #222723; outline: 0; }
+#search li b { display: block; font-weight: 500; color: var(--ink); }
+#search p:not(:empty) { padding: 18px 20px; color: var(--mid); }

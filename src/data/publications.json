@@ -1,0 +1,52 @@
+[
+  {
+    "title": "The ∃∀ fragment of Presburger arithmetic with two power predicates is undecidable",
+    "desc": "With predicates for the powers of two multiplicatively independent integers, two alternating blocks of quantifiers already give undecidability. Formalized in Lean 4.",
+    "venue": "arXiv preprint",
+    "date": "2026-12-11",
+    "links": [
+      {
+        "label": "arXiv",
+        "href": "https://arxiv.org/abs/2612.19489"
+      },
+      {
+        "label": "PDF",
+        "href": "https://arxiv.org/pdf/2612.19489"
+      },
+      {
+        "label": "Source",
+        "href": "https://github.com/sean-reid/PresburgerPowers"
+      }
+    ],
+    "figure": "presburger",
+    "subject": "Logic",
+    "accent": "#ff6fa8"
+  },
+  {
+    "title": "The square achievement game on n × n boards",
+    "desc": "The first player wins exactly when n ≥ 5, by a strategy that is formalized in Lean 4.",
+    "venue": "arXiv preprint",
+    "date": "2026-10-14",
+    "links": [
+      {
+        "label": "arXiv",
+        "href": "https://arxiv.org/abs/2610.22410"
+      },
+      {
+        "label": "PDF",
+        "href": "https://arxiv.org/pdf/2610.22410"
+      },
+      {
+        "label": "Site",
+        "href": "https://seanre.id/square-achievement"
+      },
+      {
+        "label": "Source",
+        "href": "https://github.com/sean-reid/square-achievement"
+      }
+    ],
+    "figure": "square",
+    "subject": "Combinatorics",
+    "accent": "#b9a0ff"
+  }
+]
