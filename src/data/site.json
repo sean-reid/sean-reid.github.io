@@ -30,27 +30,33 @@
   "groups": [
     {
       "id": "math",
-      "label": "Math and physics"
+      "label": "Math and physics",
+      "accent": "#ff6fa8"
     },
     {
       "id": "games",
-      "label": "Games and puzzles"
+      "label": "Games and puzzles",
+      "accent": "#b9a0ff"
     },
     {
       "id": "music",
-      "label": "Music and audio"
+      "label": "Music and audio",
+      "accent": "#ff9166"
     },
     {
       "id": "text",
-      "label": "Text and images"
+      "label": "Text and images",
+      "accent": "#f0d264"
     },
     {
       "id": "tools",
-      "label": "Tools and data"
+      "label": "Tools and data",
+      "accent": "#7cc7ff"
     },
     {
       "id": "silly",
-      "label": "Silliness"
+      "label": "Silliness",
+      "accent": "#5fe0c5"
     }
   ],
   "featured": [
@@ -94,19 +100,5 @@
       "href": "https://words.seanre.id",
       "line": "Dictionaries as graphs, with a link from each word in a definition to the word it defines."
     }
-  ],
-  "drawn": [
-    "sprouts",
-    "kakeya",
-    "string",
-    "squares",
-    "sequence-atlas",
-    "voting",
-    "pulse",
-    "fourier",
-    "points",
-    "tron",
-    "lasers",
-    "rhythm"
   ]
 }

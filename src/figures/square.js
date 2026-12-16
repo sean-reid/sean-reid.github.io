@@ -1,4 +1,5 @@
-import { TAU, THETA, INK, LINE, still, frac, dot, path, ring } from './draw.js';
+import { INK, LINE, still, dot, path, ring } from './kit/draw.js';
+
 /* A winning line from the paper on a 6 by 6 board, as player, row, column. B moves first. */
 const PLAY = [
   ['B', 2, 2],
@@ -11,17 +12,9 @@ const PLAY = [
   ['W', 3, 3],
   ['B', 1, 2],
 ];
-export default {
-  presburger(g, w, h, t, c) {
-    const r = h * 0.42,
-      N = 24 + Math.floor((t * 3) % 60);
-    ring(g, w / 2, h / 2, r, LINE);
-    for (let n = 0; n <= N; n++) {
-      const a = frac(n * THETA) * TAU - Math.PI / 2;
-      dot(g, w / 2 + r * Math.cos(a), h / 2 + r * Math.sin(a), n === N ? 5.5 : 2.4, n === N ? c : INK);
-    }
-  },
-  square(g, w, h, t, c) {
+
+export default () => ({
+  draw(g, w, h, t, c) {
     const s = h * 0.88,
       x = (w - s) / 2,
       y = h * 0.06,
@@ -62,4 +55,4 @@ export default {
         g.setLineDash([]);
       }
   },
-};
+});

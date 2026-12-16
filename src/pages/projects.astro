@@ -3,23 +3,20 @@ import Base from '../layouts/Base.astro';
 import Figure from '../components/Figure.astro';
 import site from '../data/site.json';
 import { all } from '../lib/posts';
-
-const drawn = site.drawn.map((slug) => all.find((p) => p.slug === slug)!);
 ---
 <Base title="Projects" description={site.description}>
   <header class="wrap top">
     <h1>Projects</h1>
     <button type="button" class="pill" data-random>Random</button>
   </header>
-  <section class="wrap grid" aria-label="Selected projects">
-    {drawn.map((p) => <a href={p.href}><Figure name={p.slug} />{p.name}</a>)}
-  </section>
-  <div class="wrap lists">
+  <div class="wrap">
     {site.groups.map((g) => (
-      <section id={g.id}>
+      <section id={g.id} style={`--accent:${g.accent}`}>
         <h2>{g.label}</h2>
         <ul>
-          {all.filter((p) => p.group === g.id).map((p) => <li><a href={p.href}><b>{p.name}</b> <span>{p.desc}</span></a></li>)}
+          {all.filter((p) => p.group === g.id).map((p) => (
+            <li><a href={p.href}><Figure name={p.slug} accent={p.accent} /><b>{p.name}</b><span>{p.desc}</span></a></li>
+          ))}
         </ul>
       </section>
     ))}
@@ -29,21 +26,16 @@ const drawn = site.drawn.map((slug) => all.find((p) => p.slug === slug)!);
 
 <style>
   .top { padding-block: 64px 40px; display: flex; justify-content: space-between; align-items: end; gap: 20px; }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px 32px; padding-bottom: 80px; }
-  .grid a { text-decoration: none; }
-  .grid :global(canvas) { width: 100%; height: 170px; margin-bottom: 12px; opacity: 0.8; }
-  .grid a:hover :global(canvas) { opacity: 1; }
-  .lists { columns: 2; column-gap: 64px; padding-bottom: 80px; }
-  .lists section { margin-bottom: 48px; }
-  .lists h2 { font-size: 22px; margin-bottom: 8px; break-after: avoid; }
-  .lists li { border-top: 1px solid var(--line); break-inside: avoid; }
-  .lists a { display: block; padding-block: 10px; text-decoration: none; line-height: 1.45; }
-  .lists b { font-weight: 500; display: block; }
-  .lists span { color: var(--mid); font-size: 16px; }
-  .lists a:hover b { text-decoration: underline; }
+  section { padding-bottom: 72px; }
+  h2 { margin-bottom: 28px; color: var(--accent); }
+  ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 32px; }
+  a { display: block; text-decoration: none; line-height: 1.45; }
+  a :global(canvas) { height: 160px; margin-bottom: 14px; }
+  b { font-weight: 500; display: block; }
+  span { color: var(--mid); font-size: 16px; }
+  a:hover b { color: var(--accent); }
   @media (max-width: 900px) {
-    .grid { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
-    .grid :global(canvas) { height: 130px; }
+    ul { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
+    a :global(canvas) { height: 130px; }
   }
-  @media (max-width: 640px) { .lists { columns: 1; } }
 </style>

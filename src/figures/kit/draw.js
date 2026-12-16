@@ -3,7 +3,7 @@ export const THETA = Math.log2(3);
 export const INK = '#f1f3ee';
 export const DIM = '#7b827a';
 export const LINE = '#3a403b';
-export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const still = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const ease = (x) => {
   x = clamp(x);
@@ -35,7 +35,32 @@ export const path = (g, pts, c = INK, w = 1.6) => {
   g.stroke();
 };
 
-/* Draws every frame while visible. t is seconds, fixed under reduced motion. */
+export const FONT = "'Schibsted Grotesk Variable', system-ui, sans-serif";
+/* One line of text. align is left, center or right; y is the baseline. */
+export const label = (g, text, x, y, { size = 16, color = INK, align = 'center', weight = 500 } = {}) => {
+  g.font = `${weight} ${size}px ${FONT}`;
+  g.fillStyle = color;
+  g.textAlign = align;
+  g.fillText(text, x, y);
+};
+/* Text wrapped to a width, starting at baseline y. Returns the baseline after the last line. */
+export const wrapped = (g, text, x, y, width, options = {}) => {
+  const size = options.size ?? 16;
+  g.font = `${options.weight ?? 500} ${size}px ${FONT}`;
+  let line = '';
+  for (const word of text.split(' ')) {
+    const next = line ? `${line} ${word}` : word;
+    if (line && g.measureText(next).width > width) {
+      label(g, line, x, y, options);
+      y += size * 1.4;
+      line = word;
+    } else line = next;
+  }
+  if (line) label(g, line, x, y, options);
+  return y + size * 1.4;
+};
+
+/* Draws every frame while visible. t is seconds, fixed under reduced motion. Returns a function that asks for one more frame. */
 export function canvas(el, draw) {
   const g = el.getContext('2d');
   let w = 0,
@@ -72,4 +97,5 @@ export function canvas(el, draw) {
     seen = e[0].isIntersecting;
     if (seen) ask();
   }).observe(el);
+  return ask;
 }

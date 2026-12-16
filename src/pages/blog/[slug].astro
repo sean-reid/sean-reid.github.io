@@ -1,6 +1,7 @@
 ---
 import 'katex/dist/katex.min.css';
 import '../../styles/post.css';
+import Play from '../../components/Play.astro';
 import Base from '../../layouts/Base.astro';
 import { all } from '../../lib/posts';
 
@@ -8,8 +9,10 @@ export const getStaticPaths = () => all.map((post) => ({ params: { slug: post.sl
 const { post } = Astro.props;
 ---
 <Base title={post.title} description={post.description} image={post.image} published={post.date}>
-  <article class={`post prose ${post.layout}`}>
+  <article class="post prose" style={`--accent:${post.accent}`}>
+    <span class="subject">{post.subject}</span>
     <h1>{post.title}</h1>
+    <Play name={post.slug} accent={post.accent} />
     <Fragment set:html={post.html} />
   </article>
 </Base>

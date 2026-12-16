@@ -6,7 +6,6 @@ export interface Post {
   slug: string;
   name: string;
   title: string;
-  layout: string;
   desc: string;
   description?: string;
   group: string;
@@ -32,14 +31,16 @@ function load(post: Post) {
   const source = files[`../posts/${post.slug}.html`];
   if (!source) throw new Error(`${post.slug}: src/posts/${post.slug}.html does not exist`);
   if (!post.description) throw new Error(`${post.slug}: no description in posts.json`);
-  if (!site.groups.some((g) => g.id === post.group)) throw new Error(`${post.slug}: unknown group ${post.group}`);
+  const group = site.groups.find((g) => g.id === post.group);
+  if (!group) throw new Error(`${post.slug}: unknown group ${post.group}`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) throw new Error(`${post.slug}: bad date ${post.date}`);
-  const image = source.match(/<img[^>]*\ssrc="([^"]+)"/)?.[1] ?? post.image;
   return {
     ...post,
     description: post.description,
     href: `/blog/${post.slug}.html`,
-    image: image && `/blog/${image}`,
+    image: post.image && `/blog/${post.image}`,
+    subject: group.label,
+    accent: site.featured.find((f) => f.figure === post.slug)?.accent ?? group.accent,
     html: math(source),
     body: text(source),
   };
