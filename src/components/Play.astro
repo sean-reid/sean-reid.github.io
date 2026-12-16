@@ -7,15 +7,15 @@ interface Props { name: string; accent: string }
 const { name, accent } = Astro.props;
 const modules = import.meta.glob<{ about?: About }>('../figures/*.js', { eager: true });
 const about = modules[`../figures/${name}.js`]?.about;
-if (!about) console.warn(`src/figures/${name}.js has no about`);
-const { label, caption, controls = [], height = 420 } = about ?? { label: '', caption: '' };
+if (!about) throw new Error(`src/figures/${name}.js has no about`);
+const { label, caption, controls = [], height = 420 } = about;
 ---
-{about && <figure class="play" data-play={name} data-accent={accent} style={`--height:${height}px`}>
+<figure class="play" data-play={name} data-accent={accent} style={`--height:${height}px`}>
   <canvas role="img" aria-label={label}></canvas>
   <p role="status"></p>
   {controls.length > 0 && <Controls name={name} controls={controls} />}
   <figcaption>{caption}</figcaption>
-</figure>}
+</figure>
 <script>import '../scripts/play.js';</script>
 
 <style>
