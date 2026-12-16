@@ -94,7 +94,18 @@ export default ({ card }) => {
       g.lineWidth = length > 14 ? 1.5 : 1;
       g.strokeStyle = length < 6 ? DIM : INK;
       const whole = Math.floor(total);
-      for (let i = 0; i < whole; i++)
+      if (length < 5) {
+        g.setLineDash([length * 0.8, length * 0.2]);
+        g.beginPath();
+        for (let i = 0; i < whole; i += across) {
+          const y = box[1] + length * 0.3 + (i / across) * pitch;
+          g.moveTo(box[0], y);
+          g.lineTo(box[0] + Math.min(across, whole - i) * length, y);
+        }
+        g.stroke();
+        g.setLineDash([]);
+      }
+      for (let i = 0; i < whole && length >= 5; i++)
         banana(
           g,
           length,

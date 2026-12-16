@@ -11,7 +11,7 @@ export const getStaticPaths = () => all.map((post) => ({ params: { slug: post.sl
 const { post } = Astro.props;
 const { flagship, accent } = post;
 ---
-<Base title={post.title} description={post.description} image={post.image} published={post.date}>
+<Base title={post.title} description={post.description} published={post.date}>
   <article style={`--accent:${accent}`}>
     {flagship ? (
       <Hero figure={post.figure} title={flagship.headline ?? post.title} dek={post.description} subject={post.subject} accent={accent} note={flagship.note} links={flagship.links} />

@@ -34,8 +34,7 @@ export function createTransport(seconds, onBeat) {
     toggle() {
       if (player.playing) player.stop();
       else {
-        player.start();
-        begin();
+        player.start(begin);
         last = null;
       }
     },

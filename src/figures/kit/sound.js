@@ -13,7 +13,8 @@ const context = () => {
 };
 
 /* Plays soft notes and drums through one quiet bus. fill(until) must schedule every event before `until`, in
-   AudioContext seconds, and is called ahead of the audio clock so playback never depends on frame rate. */
+   AudioContext seconds, and is called ahead of the audio clock so playback never depends on frame rate.
+   start(prepare) runs prepare once the clock is known and before the first fill. */
 export function createPlayer(fill, { lead = 0.25, volume = 0.5 } = {}) {
   let bus;
   let timer = 0;
@@ -23,12 +24,13 @@ export function createPlayer(fill, { lead = 0.25, volume = 0.5 } = {}) {
     get time() {
       return audio ? audio.currentTime : 0;
     },
-    start() {
+    start(prepare) {
       const c = context();
       bus = c.createGain();
       bus.gain.value = volume;
       bus.connect(c.destination);
       player.playing = true;
+      prepare?.();
       const tick = () => fill(c.currentTime + lead);
       timer = setInterval(tick, 40);
       document.addEventListener('visibilitychange', hide);
@@ -40,11 +42,6 @@ export function createPlayer(fill, { lead = 0.25, volume = 0.5 } = {}) {
       clearInterval(timer);
       document.removeEventListener('visibilitychange', hide);
       bus.gain.setTargetAtTime(0, audio.currentTime, 0.02);
-    },
-    toggle() {
-      if (player.playing) player.stop();
-      else player.start();
-      return player.playing;
     },
     watch(el) {
       if (observer || typeof IntersectionObserver === 'undefined') return;

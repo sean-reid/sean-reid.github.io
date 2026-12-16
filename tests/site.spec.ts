@@ -1,11 +1,11 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import posts from '../src/data/posts.json' with { type: 'json' };
 import papers from '../src/data/publications.json' with { type: 'json' };
 
 const pages = ['/', '/publications.html', '/projects.html', '/about.html', '/404.html', '/blog/jamstream.html', '/blog/flow.html'];
 
-const drawn = (page: Page) =>
-  page.locator('canvas').evaluateAll((all) =>
+const drawn = (canvases: Locator) =>
+  canvases.evaluateAll((all) =>
     all.map((c) => {
       const el = c as HTMLCanvasElement;
       return el.width > 0 && el.getContext('2d')!.getImageData(0, 0, el.width, el.height).data.some((v) => v > 0);
@@ -57,9 +57,8 @@ for (const path of ['/', '/projects.html', '/publications.html']) {
     await page.goto(path);
     for (const canvas of await page.locator('canvas').all()) {
       await canvas.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(40);
+      await expect.poll(async () => (await drawn(canvas))[0], { message: (await canvas.getAttribute('data-figure')) ?? 'canvas' }).toBe(true);
     }
-    await expect.poll(() => drawn(page)).not.toContain(false);
   });
 }
 
@@ -72,7 +71,7 @@ test('figures are drawn but stay still under reduced motion', async ({ page }) =
   const before = await shot();
   await page.waitForTimeout(400);
   expect(await shot()).toBe(before);
-  expect((await drawn(page))[0]).toBe(true);
+  expect((await drawn(sky))[0]).toBe(true);
 });
 
 test('search finds a post by a word in its text', async ({ page }) => {

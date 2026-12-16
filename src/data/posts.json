@@ -7,7 +7,6 @@
     "description": "Draws one random song from a corpus built out of MusicBrainz and links it on eight streaming services.",
     "group": "tools",
     "date": "2026-07-11",
-    "image": "img/randomify.webp",
     "flagship": {
       "subject": "Music",
       "accent": "#5fe0c5",
@@ -31,7 +30,6 @@
     "description": "A desktop app for playing music together over the internet, on a server that rents itself for the evening and then deletes itself.",
     "group": "music",
     "date": "2026-08-08",
-    "image": "img/jamstream.webp",
     "flagship": {
       "subject": "Music",
       "accent": "#ff9166",
@@ -54,8 +52,7 @@
     "desc": "Conway's Sprouts against an AI that plays with nimbers",
     "description": "Conway and Paterson's pen-and-paper game in the browser, against an AI that solves the board with nimbers where it can and draws its lines through a triangulation of the face.",
     "group": "games",
-    "date": "2026-11-05",
-    "image": "img/sprouts.webp"
+    "date": "2026-11-05"
   },
   {
     "slug": "ooooh",
@@ -87,8 +84,7 @@
     "desc": "photos as simple squared rectangles",
     "description": "A photo redrawn as a squared rectangle, where Kirchhoff's laws pick every square size and a search over planar networks picks the arrangement.",
     "group": "math",
-    "date": "2026-09-23",
-    "image": "img/squares.webp"
+    "date": "2026-09-23"
   },
   {
     "slug": "string",
@@ -97,8 +93,7 @@
     "desc": "string-art patterns from a photo",
     "description": "Turns a photo into a few thousand chords between pins on a circle, then prints the build guide.",
     "group": "text",
-    "date": "2026-04-21",
-    "image": "img/string.webp"
+    "date": "2026-04-21"
   },
   {
     "slug": "deconflict",
@@ -107,8 +102,7 @@
     "desc": "WiFi channel planning by graph coloring",
     "description": "Assigns WiFi channels by coloring an interference graph built from a floorplan.",
     "group": "tools",
-    "date": "2026-04-10",
-    "image": "img/deconflict.webp"
+    "date": "2026-04-10"
   },
   {
     "slug": "sequence-atlas",
@@ -117,8 +111,7 @@
     "desc": "a map of the OEIS",
     "description": "A map of the OEIS. Every integer sequence is a point, placed beside the sequences that behave like it.",
     "group": "math",
-    "date": "2026-10-15",
-    "image": "img/sequence-atlas.webp"
+    "date": "2026-10-15"
   },
   {
     "slug": "miditool",
@@ -127,8 +120,7 @@
     "desc": "realtime MIDI transforms between keyboard and DAW",
     "description": "Sits between my keyboard and the DAW and rewrites what I play, with 52 seeded effects and a hot-reloading KDL config.",
     "group": "music",
-    "date": "2026-07-11",
-    "image": "img/miditool.webp"
+    "date": "2026-07-11"
   },
   {
     "slug": "time",
@@ -137,8 +129,7 @@
     "desc": "how gravity and motion move a clock",
     "description": "Two clocks, one on Earth and one on a ship you fly around the Sun, a neutron star, or Sagittarius A*, with the drift between them computed from real geodesics.",
     "group": "math",
-    "date": "2026-09-23",
-    "image": "img/time.webp"
+    "date": "2026-09-23"
   },
   {
     "slug": "how-will-i-die",
@@ -147,8 +138,7 @@
     "desc": "eventual causes of death by country, age, sex",
     "description": "What people of your age, sex, and country eventually die of, projected forward from WHO mortality data.",
     "group": "math",
-    "date": "2026-07-11",
-    "image": "img/how-will-i-die.webp"
+    "date": "2026-07-11"
   },
   {
     "slug": "kakeya",
@@ -157,8 +147,7 @@
     "desc": "the Kakeya needle problem, animated from computed sets",
     "description": "The Kakeya needle problem told in pictures that are computations: Perron trees, Pál joins, and a needle that never leaves the set it sweeps.",
     "group": "math",
-    "date": "2026-09-23",
-    "image": "img/kakeya.webp"
+    "date": "2026-09-23"
   },
   {
     "slug": "oeis-pi-search",
@@ -167,8 +156,7 @@
     "desc": "where OEIS sequences first appear in pi",
     "description": "Where the first terms of any OEIS sequence first appear in a billion digits of pi, answered from a Worker with byte-range reads and no database for the digits.",
     "group": "math",
-    "date": "2026-09-23",
-    "image": "img/oeis-pi-search.webp"
+    "date": "2026-09-23"
   },
   {
     "slug": "pulse",
@@ -177,8 +165,7 @@
     "desc": "heart rate from a webcam",
     "description": "Heart rate, breathing rate, and HRV estimated from a webcam in the browser, with the pulse painted back onto the face.",
     "group": "math",
-    "date": "2026-05-09",
-    "image": "img/pulse.webp"
+    "date": "2026-05-09"
   },
   {
     "slug": "clowns-and-mimes",
@@ -187,8 +174,7 @@
     "desc": "multiplayer tag on a torus or Klein bottle",
     "description": "Team tag in the dark on a torus or Klein bottle, online or against bots.",
     "group": "games",
-    "date": "2026-05-05",
-    "image": "img/clowns-and-mimes.webp"
+    "date": "2026-05-05"
   },
   {
     "slug": "movie-quotes",
@@ -197,8 +183,7 @@
     "desc": "movie quote quiz with embedding-picked decoys",
     "description": "A film quote quiz: pick which of three lines is from the movie.",
     "group": "games",
-    "date": "2026-07-11",
-    "image": "img/movie-quotes.webp"
+    "date": "2026-07-11"
   },
   {
     "slug": "rhythm",
@@ -207,8 +192,7 @@
     "desc": "drum rhythms from stacked Markov chains",
     "description": "Drum patterns from Markov chains stacked on Markov chains, with the whole piece carried in its URL.",
     "group": "music",
-    "date": "2026-09-23",
-    "image": "img/rhythm.webp"
+    "date": "2026-09-23"
   },
   {
     "slug": "cyclical",
@@ -217,8 +201,7 @@
     "desc": "chord progressions that take a long time to resolve",
     "description": "An exhaustive search for chord progressions that loop back to their first chord, streamed from Rust in a Web Worker.",
     "group": "music",
-    "date": "2026-09-23",
-    "image": "img/cyclical.webp"
+    "date": "2026-09-23"
   },
   {
     "slug": "eigencircuits",
@@ -227,8 +210,7 @@
     "desc": "fake arXiv papers from a seeded grammar",
     "description": "A fake arXiv for mathematics. A seeded grammar writes the papers and pdfTeX compiles them in the browser.",
     "group": "silly",
-    "date": "2026-07-11",
-    "image": "img/eigencircuits.webp"
+    "date": "2026-07-11"
   },
   {
     "slug": "discern",
@@ -237,8 +219,7 @@
     "desc": "Elo-rated real-vs-generated photo game",
     "description": "A game that tests how well you tell real photos from generated ones.",
     "group": "games",
-    "date": "2026-04-07",
-    "image": "img/discern.webp"
+    "date": "2026-04-07"
   },
   {
     "slug": "rebase",
@@ -247,8 +228,7 @@
     "desc": "daily puzzles in irrational number bases",
     "description": "A daily puzzle where you assign number bases, some of them irrational, to four digit strings.",
     "group": "math",
-    "date": "2026-07-11",
-    "image": "img/rebase.webp"
+    "date": "2026-07-11"
   },
   {
     "slug": "polish-notation",
@@ -257,8 +237,7 @@
     "desc": "convert logic to and from Polish notation",
     "description": "A converter between Łukasiewicz's parenthesis-free notation and conventional logic notation, with LaTeX output.",
     "group": "math",
-    "date": "2026-09-23",
-    "image": "img/polish-notation.webp"
+    "date": "2026-09-23"
   },
   {
     "slug": "lipreadle",
@@ -267,8 +246,7 @@
     "desc": "a daily lipreading puzzle",
     "description": "A daily Wordle-style puzzle where you read the word off someone's lips.",
     "group": "games",
-    "date": "2026-09-28",
-    "image": "img/lipreadle.webp"
+    "date": "2026-09-28"
   },
   {
     "slug": "wason",
@@ -277,8 +255,7 @@
     "desc": "a daily Wason selection task",
     "description": "A procedurally generated daily Wason selection task.",
     "group": "games",
-    "date": "2026-09-23",
-    "image": "img/wason.webp"
+    "date": "2026-09-23"
   },
   {
     "slug": "gravity",
@@ -287,8 +264,7 @@
     "desc": "space shooter in Schwarzschild-shaped time",
     "description": "A space shooter where you fly real orbits toward a black hole.",
     "group": "games",
-    "date": "2026-03-29",
-    "image": "img/gravity.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "severed",
@@ -297,8 +273,7 @@
     "desc": "submarine cable cut simulation",
     "description": "Cut submarine cables on a map of 930 metros and 1,644 links and see which cities lose bandwidth.",
     "group": "tools",
-    "date": "2026-04-05",
-    "image": "img/severed.webp"
+    "date": "2026-04-05"
   },
   {
     "slug": "voting",
@@ -307,8 +282,7 @@
     "desc": "Arrow's impossibility theorem, explorable",
     "description": "Four voting methods checked against Arrow's criteria by enumerating every three-voter profile.",
     "group": "math",
-    "date": "2026-05-12",
-    "image": "img/voting.webp"
+    "date": "2026-05-12"
   },
   {
     "slug": "antipodal",
@@ -317,8 +291,7 @@
     "desc": "weather at your antipode, and Borsuk-Ulam",
     "description": "A globe that shows the weather at any point and at its antipode, over 85 years of ERA5 reanalysis.",
     "group": "math",
-    "date": "2026-07-11",
-    "image": "img/antipodal.webp"
+    "date": "2026-07-11"
   },
   {
     "slug": "tron",
@@ -327,8 +300,7 @@
     "desc": "lightcycles against a Voronoi bot",
     "description": "Lightcycles in the browser against AI opponents.",
     "group": "games",
-    "date": "2026-04-06",
-    "image": "img/tron.webp"
+    "date": "2026-04-06"
   },
   {
     "slug": "lacuna",
@@ -337,8 +309,7 @@
     "desc": "two-player game of enclosing regions in a circle",
     "description": "A two-player game where you draw the board as you play and score the regions you close off.",
     "group": "games",
-    "date": "2026-03-29",
-    "image": "img/lacuna.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "latex-preview",
@@ -347,8 +318,7 @@
     "desc": "LaTeX to PDF entirely in the browser",
     "description": "A LaTeX editor that compiles to PDF in the browser, with pdfTeX in WebAssembly and a self-hosted TeX Live subset.",
     "group": "tools",
-    "date": "2026-09-23",
-    "image": "img/latex-preview.webp"
+    "date": "2026-09-23"
   },
   {
     "slug": "urls",
@@ -357,8 +327,7 @@
     "desc": "make any URL as long as you want",
     "description": "A URL lengthener that encodes the destination inside the long link, so it needs no database and nothing expires.",
     "group": "silly",
-    "date": "2026-09-23",
-    "image": "img/urls.webp"
+    "date": "2026-09-23"
   },
   {
     "slug": "pikiwedia",
@@ -367,8 +336,7 @@
     "desc": "Wikipedia, spoonerized",
     "description": "A proxy that serves live Wikipedia with its word onsets swapped, the same way on every visit.",
     "group": "silly",
-    "date": "2026-09-23",
-    "image": "img/pikiwedia.webp"
+    "date": "2026-09-23"
   },
   {
     "slug": "keynote",
@@ -377,8 +345,7 @@
     "desc": "a tech keynote that never ends",
     "description": "A fictional tech keynote that streams forever, where the clock is the only state viewers share.",
     "group": "silly",
-    "date": "2026-09-23",
-    "image": "img/keynote.webp"
+    "date": "2026-09-23"
   },
   {
     "slug": "sounds",
@@ -387,8 +354,7 @@
     "desc": "generative music that follows the terrain",
     "description": "A voxel world where the music is generated from the biome you're standing in.",
     "group": "music",
-    "date": "2026-05-05",
-    "image": "img/sounds.webp"
+    "date": "2026-05-05"
   },
   {
     "slug": "points",
@@ -397,8 +363,7 @@
     "desc": "exact algebraic curves through lattice points",
     "description": "Click points on a grid and get the simplest integer-coefficient curve through them.",
     "group": "math",
-    "date": "2026-04-01",
-    "image": "img/points.webp"
+    "date": "2026-04-01"
   },
   {
     "slug": "fourier",
@@ -407,8 +372,7 @@
     "desc": "phase dominance in image structure",
     "description": "Two images pushed to share one Fourier amplitude spectrum, and they still look like themselves.",
     "group": "math",
-    "date": "2026-04-26",
-    "image": "img/fourier.webp"
+    "date": "2026-04-26"
   },
   {
     "slug": "captcha-royale",
@@ -417,8 +381,7 @@
     "desc": "multiplayer CAPTCHA elimination",
     "description": "A battle royale where every round is a procedurally generated CAPTCHA and a wrong answer knocks you out.",
     "group": "silly",
-    "date": "2026-03-29",
-    "image": "img/captcha-royale.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "crossword-generator",
@@ -427,8 +390,7 @@
     "desc": "crossword construction via SAT solving",
     "description": "Crossword grids as a SAT problem, plus a CLI that turns them into print-ready puzzle books.",
     "group": "tools",
-    "date": "2026-03-29",
-    "image": "img/crossword-generator.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "antibook",
@@ -437,8 +399,7 @@
     "desc": "every word replaced by its antonym",
     "description": "Project Gutenberg books with every word I could invert replaced by its antonym.",
     "group": "silly",
-    "date": "2026-03-29",
-    "image": "img/antibook.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "gardeners-dilemma",
@@ -447,8 +408,7 @@
     "desc": "Collatz orbits as a competitive game",
     "description": "A two-player harvesting game with the Collatz sequence as its clock.",
     "group": "games",
-    "date": "2026-05-12",
-    "image": "img/gardeners-dilemma.webp"
+    "date": "2026-05-12"
   },
   {
     "slug": "mastery",
@@ -457,8 +417,7 @@
     "desc": "100 skills ranked across 19 dimensions",
     "description": "100 skills scored by hand on 19 difficulty axes, with 12 challenges you can try in the browser.",
     "group": "tools",
-    "date": "2026-04-16",
-    "image": "img/mastery.webp"
+    "date": "2026-04-16"
   },
   {
     "slug": "bananas-for-scale",
@@ -467,8 +426,7 @@
     "desc": "dimensional analysis in absurd units",
     "description": "A static reference site that restates real measurements in bananas, golden retrievers, and other useless units.",
     "group": "silly",
-    "date": "2026-03-29",
-    "image": "img/bananas-for-scale.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "tongue-simulator",
@@ -477,8 +435,7 @@
     "desc": "a soft-body tongue that speaks your text",
     "description": "Type a sentence and watch a simulated tongue, jaw, and velum move through it while the browser speaks.",
     "group": "silly",
-    "date": "2026-03-29",
-    "image": "img/tongue-simulator.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "crochet-pattern-generator",
@@ -487,8 +444,7 @@
     "desc": "crochet patterns from a drawn profile",
     "description": "Draw one side of a shape and get row-by-row amigurumi stitch counts for it.",
     "group": "text",
-    "date": "2026-03-29",
-    "image": "img/crochet-pattern-generator.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "meta-tictactoe",
@@ -497,8 +453,7 @@
     "desc": "ultimate tic-tac-toe against alpha-beta search",
     "description": "Ultimate tic-tac-toe against an alpha-beta search written in Rust and compiled to WebAssembly.",
     "group": "games",
-    "date": "2026-03-29",
-    "image": "img/meta-tictactoe.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "entropy-bus",
@@ -507,8 +462,7 @@
     "desc": "Shannon entropy as a game mechanic",
     "description": "A racing game where the bus goes faster the less predictable your typing is.",
     "group": "games",
-    "date": "2026-03-29",
-    "image": "img/entropy-bus.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "what-are-you",
@@ -517,8 +471,7 @@
     "desc": "personality quiz generator",
     "description": "A personality quiz where the category is a parameter and the answer comes from Wikipedia.",
     "group": "silly",
-    "date": "2026-03-29",
-    "image": "img/what-are-you.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "dependencies",
@@ -527,8 +480,7 @@
     "desc": "group testing for required dependencies",
     "description": "Races two ways of finding which declared dependencies a build actually needs.",
     "group": "math",
-    "date": "2026-03-29",
-    "image": "img/dependencies.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "frankenpeanuts",
@@ -537,8 +489,7 @@
     "desc": "remixed Peanuts strips",
     "description": "Four random Peanuts panels from 1950 to 2000, stitched into a new strip on every reload.",
     "group": "silly",
-    "date": "2026-03-29",
-    "image": "img/frankenpeanuts.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "haiku",
@@ -547,8 +498,7 @@
     "desc": "ambient haiku generator",
     "description": "A screensaver that generates a new haiku every ten seconds from a small grammar.",
     "group": "text",
-    "date": "2026-03-29",
-    "image": "img/haiku.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "brainrotter",
@@ -557,8 +507,7 @@
     "desc": "weighted grammar for brainrot prose",
     "description": "Fills a page with grammatical brainrot from a weighted grammar and a 2,277-term lexicon.",
     "group": "silly",
-    "date": "2026-03-29",
-    "image": "img/brainrotter.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "nyt-crosswords",
@@ -567,8 +516,7 @@
     "desc": "ad-free NYT crossword archive",
     "description": "An ad-free browser player for New York Times crosswords from 1976 to 2017.",
     "group": "tools",
-    "date": "2026-03-29",
-    "image": "img/nyt-crosswords.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "flow",
@@ -577,8 +525,7 @@
     "desc": "RSVP speed reader",
     "description": "An RSVP speed reader that starts slow and ramps up, so the opening sentence lands.",
     "group": "tools",
-    "date": "2026-03-29",
-    "image": "img/flow.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "perfect-hindsight",
@@ -587,8 +534,7 @@
     "desc": "the best possible S&P 500 trade, every day",
     "description": "What a dollar becomes if you hold the best S&P 500 stock every single trading day.",
     "group": "math",
-    "date": "2026-03-29",
-    "image": "img/perfect-hindsight.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "wikipedia-unscrambler",
@@ -597,8 +543,7 @@
     "desc": "word scramble from trending articles",
     "description": "A word game that scrambles a passage from one of yesterday's most-read Wikipedia articles.",
     "group": "games",
-    "date": "2026-03-29",
-    "image": "img/wikipedia-unscrambler.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "anagram",
@@ -607,8 +552,7 @@
     "desc": "multi-word anagram finder",
     "description": "Every way to rearrange a phrase into real words, ranked so the good ones come first.",
     "group": "tools",
-    "date": "2026-03-29",
-    "image": "img/anagram.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "lasers",
@@ -617,8 +561,7 @@
     "desc": "mirror puzzle with continuous rotation",
     "description": "Place and rotate mirrors to bounce a laser around obstacles and into a target.",
     "group": "games",
-    "date": "2026-03-29",
-    "image": "img/lasers.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "papermaker",
@@ -627,8 +570,7 @@
     "desc": "SCIgen in the browser",
     "description": "SCIgen's fake computer science papers, generated in the browser and typeset to PDF.",
     "group": "silly",
-    "date": "2026-03-29",
-    "image": "img/papermaker.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "the-count-of-monte-carlo",
@@ -637,8 +579,7 @@
     "desc": "a novel converging out of noise",
     "description": "Random characters settle into the text of Dumas one letter at a time.",
     "group": "silly",
-    "date": "2026-03-29",
-    "image": "img/the-count-of-monte-carlo.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "creature-garden",
@@ -647,8 +588,7 @@
     "desc": "a petri dish of tentacled creatures",
     "description": "A single-file ecosystem sandbox where procedural creatures eat, breed, and starve on a canvas.",
     "group": "silly",
-    "date": "2026-03-29",
-    "image": "img/creature-garden.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "random-game",
@@ -657,8 +597,7 @@
     "desc": "the best guess in closest-number-wins, drawn on a number line",
     "description": "Your best next guess in a closest-number-wins game, with the odds drawn on a number line.",
     "group": "math",
-    "date": "2026-10-24",
-    "image": "img/random-game.webp"
+    "date": "2026-10-24"
   },
   {
     "slug": "licenseplategame",
@@ -667,8 +606,7 @@
     "desc": "shortest words containing three letters",
     "description": "Type the three letters from a plate and get the shortest words that contain them in order.",
     "group": "games",
-    "date": "2026-03-29",
-    "image": "img/licenseplategame.webp"
+    "date": "2026-03-29"
   },
   {
     "slug": "presburger-powers",

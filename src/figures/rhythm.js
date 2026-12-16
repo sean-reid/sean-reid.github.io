@@ -137,17 +137,19 @@ export default ({ card }) => {
     }
   });
   let scheduled = 0;
+  const cue = () => {
+    began = player.time + 0.08;
+    scheduled = began;
+  };
   const position = (t) => (card ? t / STEP : player.playing ? base + (player.time - began) / STEP : base);
   return {
     set(id) {
       if (id === 'play') {
         if (player.playing) {
-          base = position();
+          base = Math.max(0, Math.floor(position()));
           player.stop();
         } else {
-          player.start();
-          began = player.time + 0.08;
-          scheduled = began;
+          player.start(cue);
         }
       } else {
         const wasPlaying = player.playing;
@@ -155,9 +157,7 @@ export default ({ card }) => {
         piece = makePiece(piece.seed * 31 + 11);
         base = 0;
         if (wasPlaying) {
-          player.start();
-          began = player.time + 0.08;
-          scheduled = began;
+          player.start(cue);
         }
       }
     },

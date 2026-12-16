@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import posts from '../src/data/posts.json' with { type: 'json' };
 
 const only = process.env.FIGURES?.split(',');
@@ -76,6 +76,7 @@ for (const { slug, last } of [
   test(`${slug}: the scroll figure follows the steps`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`/blog/${slug}.html`);
     const story = page.locator('[data-scrolly]');
     await expect(story).toHaveAttribute('data-ready', '');
@@ -87,7 +88,14 @@ for (const { slug, last } of [
       });
       await expect(step).toHaveClass(/\bon\b/);
       await page.waitForTimeout(100);
-      pictures.add(await story.locator('canvas').evaluate((c) => (c as HTMLCanvasElement).toDataURL()));
+      const picture = () => story.locator('canvas').evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+      const before = await picture();
+      pictures.add(before);
+      for (const control of await step.locator('[data-control]').all()) {
+        if ((await control.getAttribute('type')) === 'range') await control.fill((await control.getAttribute('max'))!);
+        else await control.click();
+        await expect.poll(picture).not.toBe(before);
+      }
     }
     expect(pictures.size).toBe(await story.locator('.step').count());
     await expect(story.locator('.step.on h2')).toHaveText(last);
@@ -104,4 +112,57 @@ test('a figure that changes its own state moves its controls', async ({ page }) 
   await page.goto('/blog/antipodal.html');
   await page.getByRole('button', { name: 'Find the equal pair' }).click();
   await expect(page.getByRole('slider')).not.toHaveValue('25');
+});
+
+/* Records each sound's start against the audio clock, and each time a figure is silenced. */
+const listen = () => {
+  const log = { starts: [] as { when: number; now: number }[], stops: 0 };
+  Object.assign(window, { log });
+  for (const kind of [OscillatorNode, AudioBufferSourceNode]) {
+    const start = kind.prototype.start;
+    kind.prototype.start = function (this: AudioScheduledSourceNode, when = 0) {
+      log.starts.push({ when, now: this.context.currentTime });
+      return start.call(this, when);
+    };
+  }
+  const fade = AudioParam.prototype.setTargetAtTime;
+  AudioParam.prototype.setTargetAtTime = function (value, when, constant) {
+    if (value === 0) log.stops++;
+    return fade.call(this, value, when, constant);
+  };
+};
+const heard = (page: Page) => page.evaluate(() => (window as unknown as { log: { starts: { when: number; now: number }[]; stops: number } }).log);
+
+for (const slug of ['cyclical', 'sounds', 'rhythm']) {
+  test(`${slug}: playing again never replays what was missed`, async ({ page }) => {
+    await page.addInitScript(listen);
+    await page.goto(`/blog/${slug}.html`);
+    await expect(page.locator('[data-play]')).toHaveAttribute('data-ready', '');
+    const play = page.getByRole('button', { name: 'Play', exact: true });
+    await play.click();
+    await expect.poll(async () => (await heard(page)).starts.length).toBeGreaterThan(3);
+    await play.click();
+    await page.waitForTimeout(2500);
+    const before = (await heard(page)).starts.length;
+    await play.click();
+    await expect.poll(async () => (await heard(page)).starts.length).toBeGreaterThan(before + 3);
+    const { starts } = await heard(page);
+    expect(starts.filter((s) => s.when < s.now - 0.15)).toEqual([]);
+    expect(starts[0].when).toBeGreaterThan(0.05);
+  });
+}
+
+test('miditool: a press after the last sound has ended still sounds', async ({ page }) => {
+  await page.addInitScript(listen);
+  await page.goto('/blog/miditool.html');
+  const canvas = page.locator('[data-play] canvas');
+  await expect(page.locator('[data-play]')).toHaveAttribute('data-ready', '');
+  await canvas.click();
+  await expect.poll(async () => (await heard(page)).stops, { timeout: 10_000 }).toBe(1);
+  await page.waitForTimeout(300);
+  await canvas.click();
+  await page.waitForTimeout(500);
+  const { starts, stops } = await heard(page);
+  expect(stops).toBe(1);
+  expect(starts.length).toBe(8);
 });

@@ -63,8 +63,7 @@ export default ({ card }) => {
     events = EFFECTS[effect](KEYS[key]);
     pending = true;
     player.stop();
-    player.start();
-    endAt = player.time + 0.1 + events.at(-1).at + 1.2;
+    player.start(() => (endAt = player.time + 0.1 + events.at(-1).at + 1.2));
     for (const e of events)
       player.note(440 * 2 ** ((e.key - 69) / 12), player.time + 0.05 + e.at, 0.9, {
         gain: 0.16 * e.level,

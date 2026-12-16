@@ -19,7 +19,6 @@ export interface Post {
   group: string;
   date: string;
   figure?: string;
-  image?: string;
   flagship?: Flagship;
 }
 
@@ -49,7 +48,6 @@ function load(post: Post) {
     figure: post.figure ?? post.slug,
     description: post.description,
     href: `/blog/${post.slug}.html`,
-    image: post.image && `/blog/${post.image}`,
     subject: post.flagship?.subject ?? group!.label,
     accent: post.flagship?.accent ?? group!.accent,
     html: math(source),
