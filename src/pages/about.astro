@@ -16,12 +16,12 @@ const href = (label: string) => site.links.find((l) => l.label === label)!.href;
       <h2>Mathematics</h2>
       <p>In 2026, ten years after that degree, I went back to class at San Jose State through Open University. The first course was an introduction to proofs, and an independent study alongside it became <a href="/blog/presburger-powers.html">a paper in logic</a>. <a href="/blog/square-achievement.html">My other paper</a> settles who wins a game played with squares. Both are formalized in Lean 4.</p>
       <div class="music">
+        <img src="/img/piano-small.webp" width="540" height="700" loading="lazy" alt="Sean Reid playing a keyboard under redwood trees" />
         <div>
           <h2>Music and poetry</h2>
           <p>I trained as a classical trombonist, then played jazz. For the last ten years I've mostly improvised and recorded at a secondhand Yamaha P95, usually an album or one long piece a month. My influences are jazz, Cage, Feldman, Nancarrow, Ligeti and Xenakis. The recordings are on <a href={href('Bandcamp')}>Bandcamp</a>.</p>
           <p>I write <a href={href('Poetry')}>poems</a> the same way, hearing the words as notes and the meter as rhythm.</p>
         </div>
-        <img src="/img/piano-small.webp" width="540" height="700" loading="lazy" alt="Sean Reid playing a keyboard under redwood trees" />
       </div>
       <h2>Elsewhere</h2>
       <p class="links"><a href={href('Mathstodon')}>Mathstodon</a><a href={href('GitHub')}>GitHub</a><a href={href('Coffee')}>Buy me a coffee</a></p>
@@ -35,6 +35,7 @@ const href = (label: string) => site.links.find((l) => l.label === label)!.href;
   header img { width: 112px; height: auto; border-radius: 4px; }
   .music { display: grid; grid-template-columns: 1fr 200px; gap: 36px; align-items: start; margin-top: 52px; }
   .music h2 { margin-top: 0; }
+  .music > div { order: -1; }
   .music img { border-radius: 4px; }
-  @media (max-width: 560px) { header img { width: 88px; } .music { grid-template-columns: 1fr 116px; gap: 20px; } }
+  @media (max-width: 560px) { header img { width: 88px; } .music { display: flow-root; } .music img { float: right; width: 116px; margin: 6px 0 12px 18px; } }
 </style>
