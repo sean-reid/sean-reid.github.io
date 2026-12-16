@@ -5,7 +5,7 @@ export const about = {
   label:
     'Three plate letters and the shortest words that contain them in order, with those letters picked out',
   caption:
-    'The shortest words that contain the three letters in order, with the letters they use lit up. The list is a small sample of the project’s word list.',
+    "The shortest words that contain the three letters in order, with the letters they use lit up. The list is a small sample of the project's word list.",
   controls: [{ id: 'letters', type: 'text', label: 'Plate letters', value: 'brn', maxlength: 3 }],
 };
 
