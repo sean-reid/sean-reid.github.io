@@ -39,17 +39,33 @@ function pack(n, w, h) {
   }
 }
 
-/* One banana as a crescent from (x, y) to the right; share cuts it short. */
-function crescent(g, length, x, y, share) {
+/* One banana, stem at the left, in a box of length by 0.42 length; share cuts it short. */
+function banana(g, length, x, y, share) {
   if (length < 5) {
+    g.beginPath();
     g.moveTo(x, y);
     g.lineTo(x + length * share * 0.8, y);
-    return;
+    return g.stroke();
   }
-  const end = x + length * share;
-  g.moveTo(x, y);
-  g.quadraticCurveTo(x + length * share * 0.5, y - length * 0.42, end, y - length * 0.1);
-  g.quadraticCurveTo(x + length * share * 0.5, y - length * 0.16, x, y);
+  const p = (u, v) => [x + u * length, y + (v - 0.3) * length];
+  g.save();
+  if (share < 1) {
+    g.beginPath();
+    g.rect(x, y - length, length * share, 2 * length);
+    g.clip();
+  }
+  g.beginPath();
+  g.moveTo(...p(0.06, 0.03));
+  g.lineTo(...p(0.11, 0));
+  g.bezierCurveTo(...p(0.2, 0.22), ...p(0.62, 0.26), ...p(0.9, 0.04));
+  g.lineTo(...p(0.95, 0.08));
+  g.bezierCurveTo(...p(0.78, 0.44), ...p(0.22, 0.48), ...p(0.06, 0.03));
+  if (length > 24) {
+    g.moveTo(...p(0.15, 0.14));
+    g.bezierCurveTo(...p(0.3, 0.35), ...p(0.66, 0.34), ...p(0.88, 0.12));
+  }
+  g.stroke();
+  g.restore();
 }
 
 export default ({ card }) => {
@@ -77,37 +93,31 @@ export default ({ card }) => {
       const total = n * reveal;
       g.lineWidth = length > 14 ? 1.5 : 1;
       g.strokeStyle = length < 6 ? DIM : INK;
-      g.beginPath();
       const whole = Math.floor(total);
       for (let i = 0; i < whole; i++)
-        crescent(
+        banana(
           g,
           length,
           box[0] + (i % across) * length,
           box[1] + length * 0.3 + Math.floor(i / across) * pitch,
           1,
         );
-      g.stroke();
       const partial = total - whole;
       if (partial > 0.01 && total <= n + 1e-9) {
         g.strokeStyle = accent;
         g.lineWidth = length > 14 ? 2 : 1.4;
-        g.beginPath();
-        crescent(
+        banana(
           g,
           length,
           box[0] + (whole % across) * length,
           box[1] + length * 0.3 + Math.floor(whole / across) * pitch,
           partial,
         );
-        g.stroke();
       }
       if (card) return;
       g.strokeStyle = INK;
       g.lineWidth = 1.5;
-      g.beginPath();
-      crescent(g, 40, 4, h - 10, 1);
-      g.stroke();
+      banana(g, 40, 4, h - 10, 1);
       label(g, 'one banana, 0.18 m', 54, h - 8, { size: 14, color: DIM, align: 'left' });
       label(g, name, 4, 30, { size: 26, align: 'left' });
       label(g, `${meters.toLocaleString('en-US')} m, ${what}`, 4, 54, {

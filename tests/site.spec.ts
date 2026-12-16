@@ -57,9 +57,9 @@ for (const path of ['/', '/projects.html', '/publications.html']) {
     await page.goto(path);
     for (const canvas of await page.locator('canvas').all()) {
       await canvas.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(120);
+      await page.waitForTimeout(40);
     }
-    expect(await drawn(page)).not.toContain(false);
+    await expect.poll(() => drawn(page)).not.toContain(false);
   });
 }
 

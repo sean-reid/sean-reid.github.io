@@ -143,6 +143,18 @@ function settle(nodes, muscles, floor) {
   return points;
 }
 
+/* A smooth line through the midpoints of pts. */
+const curve = (g, pts, color, width) => {
+  g.strokeStyle = color;
+  g.lineWidth = width;
+  g.beginPath();
+  g.moveTo(...pts[0]);
+  for (let i = 1; i < pts.length - 1; i++)
+    g.quadraticCurveTo(...pts[i], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2);
+  g.lineTo(...pts.at(-1));
+  g.stroke();
+};
+
 export default ({ card }) => {
   let sound = 'ah';
   let now = { ...SOUNDS.ah, muscles: [...SOUNDS.ah.muscles] };
@@ -164,10 +176,10 @@ export default ({ card }) => {
       now.muscles = now.muscles.map((m, i) => mix(m, target.muscles[i], k));
       for (const key of ['jaw', 'protrusion', 'rounding', 'spread', 'velum'])
         now[key] = mix(now[key], target[key], k);
-      const s = Math.min((w - 20) / 165, (h - (card ? 14 : 30)) / 105);
+      const s = Math.min((w - 20) / 172, (h - (card ? 8 : 20)) / 124);
       const at = ([x, y], dx = 0, dy = 0) => [
-        w / 2 + (x - 90 + dx) * s,
-        h / 2 + (y - 28 + dy) * -s + (card ? 0 : 4),
+        w / 2 + (x - 92 + dx) * s,
+        h / 2 + (y - 23 + dy) * -s + (card ? 0 : 4),
       ];
       const draw = (pts, color, width = 1.6) =>
         path(
@@ -246,34 +258,46 @@ export default ({ card }) => {
       const close = 8 * clamp(1 - now.jaw / 3);
       const push = now.protrusion * 8 + now.rounding * 3 - now.spread * 1.5;
       const squeeze = now.rounding * 3;
-      draw(
-        [
-          [155, 31],
-          [158, 32],
-          [162, 33],
-          [164, 32],
-          [163, 30],
-        ].map(([x, y]) => [x + push, y - squeeze]),
-        INK,
-      );
-      draw(
-        [
-          [155, 20],
-          [158, 21],
-          [162, 22],
-          [164, 21],
-          [163, 19],
-        ].map(([x, y]) => [x + push, y - drop + close + squeeze]),
-        INK,
-      );
+      const upper = [
+        [159, 80],
+        [161, 68],
+        [166, 58],
+        [176, 47],
+        [174, 43],
+        [165, 42],
+        [165 + push, 37],
+        [168 + push, 33 - squeeze],
+        [162 + push, 29 - squeeze],
+        [156, 31],
+      ];
+      const lower = [
+        [156, 18],
+        [162 + push, 23 + close + squeeze],
+        [167 + push, 19 + close + squeeze],
+        [163 + push * 0.5, 12],
+        [161, 8],
+        [165, 0],
+        [161, -9],
+        [148, -13],
+        [110, -17],
+        [72, -20],
+        [64, -24],
+      ].map(([x, y]) => [x, y - drop * clamp((x - 15) / 131)]);
+      for (const line of [upper, lower])
+        curve(
+          g,
+          line.map((p) => at(p)),
+          DIM,
+          1.6,
+        );
       const dorsal = settle(DORSAL, now.muscles, 0);
       const ventral = settle(VENTRAL, now.muscles, -4).map(([x, y], i) => [x, Math.min(y, dorsal[i][1] - 2)]);
-      path(
-        g,
-        [...dorsal, ...ventral.reverse(), dorsal[0]].map((p) => at(p)),
-        accent,
-        card ? 2 : 2.6,
-      );
+      const body = [...dorsal, ...ventral.reverse(), dorsal[0]].map((p) => at(p));
+      path(g, body, accent, card ? 2 : 2.6);
+      g.globalAlpha = 0.25;
+      g.fillStyle = accent;
+      g.fill();
+      g.globalAlpha = 1;
     },
   };
 };
