@@ -122,7 +122,7 @@ export default ({ card }) => {
           const left = align === 'left' ? x : align === 'right' ? x - width : x - width / 2;
           if (
             left < 2 ||
-            left + width > w - 2 ||
+            left + width > w - 10 ||
             marked.some(([a, b, at]) => left < b + 6 && left + width > a - 6 && Math.abs(y - at) < 18)
           )
             continue;
