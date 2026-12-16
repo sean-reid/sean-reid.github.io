@@ -20,7 +20,8 @@
     ],
     "figure": "presburger",
     "subject": "Logic",
-    "accent": "#ff6fa8"
+    "accent": "#ff6fa8",
+    "post": "/blog/presburger-powers.html"
   },
   {
     "title": "The square achievement game on n × n boards",
@@ -47,6 +48,7 @@
     ],
     "figure": "square",
     "subject": "Combinatorics",
-    "accent": "#b9a0ff"
+    "accent": "#b9a0ff",
+    "post": "/blog/square-achievement.html"
   }
 ]

@@ -1,4 +1,5 @@
 <p>Sound travels about a foot per millisecond. Two musicians ten feet apart on a stage are already playing ten milliseconds in each other's past, and an orchestra spans several times that. Somewhere around 30 ms the delay stops being room acoustics and starts being lag, and by 70 ms you're not playing together anymore, you're taking turns. A video call runs 150 to 300 ms mouth to ear and nobody minds, since conversation can take turns and music can't.</p>
+<!-- play latency -->
 <p>JamStream is a desktop app for jamming over the internet at latencies you can play on. One musician hosts. The app launches a session server on their own computer or in their own cloud account, mints one invite link per seat, and everyone else pastes theirs. Up to ten musicians play, up to twenty listeners tune in, the session can stream to Twitch and YouTube and record takes into the host's own bucket, and when the music stops the server deletes itself.</p>
 
 <h2>Where 30 ms goes</h2>
@@ -11,5 +12,3 @@
 <h2>Renting a server for the evening</h2>
 <p>A rented server that outlives the jam is a subscription you didn't sign up for, so teardown is a <a href="https://en.wikipedia.org/wiki/Dead_man%27s_switch">dead man's switch</a> that lives in the guest, never on your laptop. While musicians are connected, the server touches an activity file once a second. A systemd timer compares that file's age against the idle window (default 10 minutes) and the session's hard cap (default 12 hours).</p>
 <p>The guard measures both in <code>/proc/uptime</code> seconds and never subtracts wall-clock timestamps, because a cloud VM routinely boots with a wrong hardware clock and takes a large NTP step a minute later. A wall-clock idle window would read that step as ten minutes of silence and destroy a server with musicians playing on it. Three hours of a four-piece costs about $0.08.</p>
-
-<p class="quiet-links"><a href="https://jamstream.seanre.id/">Downloads and Guide</a> <a href="https://github.com/sean-reid/jamstream">Source</a></p>

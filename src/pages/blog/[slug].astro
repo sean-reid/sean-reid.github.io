@@ -1,18 +1,32 @@
 ---
 import 'katex/dist/katex.min.css';
 import '../../styles/post.css';
+import Hero from '../../components/Hero.astro';
 import Play from '../../components/Play.astro';
+import Scrolly from '../../components/Scrolly.astro';
 import Base from '../../layouts/Base.astro';
-import { all } from '../../lib/posts';
+import { all, parts } from '../../lib/posts';
 
 export const getStaticPaths = () => all.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 const { post } = Astro.props;
+const { flagship, accent } = post;
 ---
 <Base title={post.title} description={post.description} image={post.image} published={post.date}>
-  <article class="post prose" style={`--accent:${post.accent}`}>
-    <span class="subject">{post.subject}</span>
-    <h1>{post.title}</h1>
-    <Play name={post.slug} accent={post.accent} />
-    <Fragment set:html={post.html} />
+  <article style={`--accent:${accent}`}>
+    {flagship ? (
+      <Hero figure={post.figure} title={flagship.headline ?? post.title} dek={post.description} subject={post.subject} accent={accent} note={flagship.note} links={flagship.links} />
+    ) : (
+      <div class="post prose">
+        <span class="subject">{post.subject}</span>
+        <h1>{post.title}</h1>
+        <Play name={post.slug} accent={accent} />
+        <Fragment set:html={post.html} />
+      </div>
+    )}
+    {flagship && parts(post.html).map((part) =>
+      part.kind === 'scrolly' ? <Scrolly name={part.name} accent={accent} />
+        : part.kind === 'play' ? <div class="post prose figure"><Play name={part.name} accent={accent} /></div>
+        : part.html.trim() && <div class="post prose section" set:html={part.html} />
+    )}
   </article>
 </Base>

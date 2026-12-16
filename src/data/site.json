@@ -65,7 +65,7 @@
       "name": "relay",
       "subject": "Tools",
       "accent": "#7cc7ff",
-      "href": "https://github.com/sean-reid/relay",
+      "href": "/blog/relay.html",
       "line": "Runs coding tasks and Lean proofs you have already scoped, in a sandbox, and comes back with a pull request."
     },
     {
@@ -97,7 +97,7 @@
       "name": "words",
       "subject": "Language",
       "accent": "#f1f3ee",
-      "href": "https://words.seanre.id",
+      "href": "/blog/words.html",
       "line": "Dictionaries as graphs, with a link from each word in a definition to the word it defines."
     }
   ]

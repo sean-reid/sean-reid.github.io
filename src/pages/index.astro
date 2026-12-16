@@ -18,7 +18,7 @@ import { monthYear } from '../lib/dates';
   </section>
   <section class="papers" aria-label="Papers">
     {papers.map((p) => (
-      <a href={p.links[0].href} style={`--accent:${p.accent}`}>
+      <a href={p.post} style={`--accent:${p.accent}`}>
         <Figure name={p.figure} accent={p.accent} />
         <span class="subject">{p.subject}</span>
         <h2>{p.title}</h2>

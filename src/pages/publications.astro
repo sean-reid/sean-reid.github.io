@@ -12,7 +12,7 @@ import { monthYear } from '../lib/dates';
         <Figure name={p.figure} accent={p.accent} />
         <div>
           <span class="subject">{p.subject}</span>
-          <h2>{p.title}</h2>
+          <h2><a href={p.post}>{p.title}</a></h2>
           <p>{p.desc}</p>
           <p>{p.venue}, {monthYear(p.date)}</p>
           <p class="links">{p.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
@@ -28,6 +28,8 @@ import { monthYear } from '../lib/dates';
   article:last-child { border: 0; }
   article :global(canvas) { width: 100%; height: 260px; }
   h2 { margin-block: 8px 12px; }
+  h2 a { text-decoration: none; color: var(--ink); }
+  h2 a:hover { color: var(--accent); }
   p { color: var(--mid); max-width: 62ch; margin-top: 6px; }
   @media (max-width: 760px) { article { grid-template-columns: 1fr; gap: 20px; } article :global(canvas) { height: 220px; } }
 </style>

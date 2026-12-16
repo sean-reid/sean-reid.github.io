@@ -5,14 +5,22 @@ import posts from '../src/data/posts.json' with { type: 'json' };
 const only = process.env.FIGURES?.split(',');
 const ready = posts.filter((p) => !only || only.includes(p.slug));
 
-for (const { slug } of ready) {
-  test(`${slug}: the figure draws, and every control works`, async ({ page }) => {
-    expect(fs.existsSync(`src/figures/${slug}.js`), 'has a figure module').toBe(true);
+const figures = ready.flatMap(({ slug }) => {
+  const html = fs.readFileSync(`src/posts/${slug}.html`, 'utf8');
+  const placed = [...html.matchAll(/<!-- play ([\w-]+) -->/g)].map((m) => m[1]);
+  return (placed.length ? placed : [slug]).map((name) => ({ slug, name }));
+});
+
+for (const { slug, name } of figures) {
+  test(`${slug}: the ${name} figure draws, and every control works`, async ({ page }) => {
+    expect(fs.existsSync(`src/figures/${name}.js`), 'has a figure module').toBe(true);
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(`/blog/${slug}.html`);
-    const figure = page.locator(`[data-play="${slug}"]`);
+    const figure = page.locator(`[data-play="${name}"]`);
     await expect(figure).toHaveAttribute('data-ready', '');
+    await figure.locator('canvas').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(100);
     const canvas = figure.locator('canvas');
     const status = figure.locator('p[role=status]');
     const state = async () => {
@@ -57,6 +65,32 @@ for (const { slug } of ready) {
       await page.setViewportSize({ width, height: 800 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     }
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const { slug, last } of [
+  { slug: 'presburger-powers', last: 'Writing down a run' },
+  { slug: 'relay', last: 'A pull request' },
+]) {
+  test(`${slug}: the scroll figure follows the steps`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(`/blog/${slug}.html`);
+    const story = page.locator('[data-scrolly]');
+    await expect(story).toHaveAttribute('data-ready', '');
+    const pictures = new Set<string>();
+    for (const step of await story.locator('.step').all()) {
+      await step.evaluate((e) => {
+        const box = e.getBoundingClientRect();
+        scrollBy({ top: box.top + box.height / 2 - innerHeight * (innerWidth < 760 ? 0.8 : 0.56), behavior: 'instant' });
+      });
+      await expect(step).toHaveClass(/\bon\b/);
+      await page.waitForTimeout(100);
+      pictures.add(await story.locator('canvas').evaluate((c) => (c as HTMLCanvasElement).toDataURL()));
+    }
+    expect(pictures.size).toBe(await story.locator('.step').count());
+    await expect(story.locator('.step.on h2')).toHaveText(last);
     expect(errors).toEqual([]);
   });
 }

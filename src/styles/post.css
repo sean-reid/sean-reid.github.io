@@ -14,3 +14,11 @@
 .post .facts li { display: flex; gap: 16px; padding-block: 3px; border-top: 1px solid var(--line); align-items: center; }
 .post .facts a { display: inline-flex; min-height: 44px; align-items: center; overflow-wrap: anywhere; }
 .post .tag { flex: 0 0 92px; color: var(--mid); }
+.post.section { padding-block: 44px 28px; }
+.post.figure { padding-block: 20px; }
+.post.section > h2:first-child { margin-top: 0; }
+article > .post:last-child { padding-bottom: 110px; }
+.post .key { margin: 52px 0; padding-block: 32px; border-block: 1px solid var(--line); font-size: clamp(27px, 3.2vw, 38px); line-height: 1.28; color: var(--ink); text-wrap: balance; }
+.term { padding: 0; border: 0; border-bottom: 1px dotted var(--accent); background: none; color: inherit; cursor: pointer; }
+[popover].define { position: fixed; inset: auto 0 0; width: min(560px, 100%); margin: 0 auto; padding: 24px 28px 28px; border: 0; border-top: 3px solid var(--accent); background: #1a1e1b; color: var(--ink); font: 18px/1.55 var(--serif); }
+.define b { display: block; margin-bottom: 6px; font: 500 19px var(--sans); }
