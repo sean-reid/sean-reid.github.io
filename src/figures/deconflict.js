@@ -61,20 +61,19 @@ export default ({ card }) => {
     },
     summary: '',
     draw(g, w, h, t, accent) {
-      const cols = w > 600 ? 5 : 3;
-      const rows = 3;
-      const reach = 0.16 * Math.min(w, h);
-      const margin = reach + 3;
-      const cell = [
-        Math.min((w - 2 * margin) / cols, reach * 1.7),
-        Math.min((h - 2 * margin) / rows, reach * 1.3),
-      ];
+      const cols = card ? 4 : w > 600 ? 5 : 3;
+      const rows = card ? 2 : 3;
+      const reach = (card ? 0.2 : 0.16) * Math.min(w, h);
+      const margin = card ? 10 : reach + 3;
+      const cell = card
+        ? [(w - 2 * margin) / cols, (h - 2 * margin) / rows]
+        : [Math.min((w - 2 * margin) / cols, reach * 1.7), Math.min((h - 2 * margin) / rows, reach * 1.3)];
       const origin = [(w - cols * cell[0]) / 2, (h - rows * cell[1]) / 2];
       const points = Array.from({ length: cols * rows }, (_, i) => [
         origin[0] + ((i % cols) + 0.15 + 0.7 * rnd(seed * 50 + i)) * cell[0],
         origin[1] + (Math.floor(i / cols) + 0.15 + 0.7 * rnd(seed * 50 + i + 99)) * cell[1],
       ]);
-      const shown = card ? 55 + 35 * Math.sin(t * 0.5) : range;
+      const shown = card ? 72 + 28 * Math.sin(t * 0.6) : range;
       const radius = (shown / 100) * reach;
       const edges = overlaps(points, radius);
       const color = dsatur(points.length, edges);

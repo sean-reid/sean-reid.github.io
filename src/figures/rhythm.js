@@ -162,7 +162,7 @@ export default ({ card }) => {
       }
     },
     read() {
-      const bar = Math.floor(position() / STEPS);
+      const bar = Math.max(0, Math.floor(position() / STEPS));
       const s = stateAt(piece, Math.max(0, bar));
       return player.playing
         ? `Bar ${bar + 1}, chain ${s.node + 1} chose pattern ${s.atom + 1}`
