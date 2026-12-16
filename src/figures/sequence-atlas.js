@@ -1,4 +1,4 @@
-import { DIM, FONT, INK, clamp, dot, label, path, rnd } from './kit/draw.js';
+import { DIM, FONT, INK, clamp, dot, label, path, rnd, LINE } from './kit/draw.js';
 
 const TERMS = 24;
 const NEIGHBORS = 3;
@@ -222,23 +222,26 @@ export default ({ card }) => {
         );
       });
       if (card) return;
-      const placed = [];
-      [pick, ...near[pick]]
-        .map((i) => ({ i, p: at(i) }))
-        .sort((a, b) => a.p[1] - b.p[1])
-        .forEach(({ i, p }) => {
-          const right = p[0] < w / 2;
-          let y = p[1] + 5;
-          for (const prev of placed) if (right === prev.right && Math.abs(prev.y - y) < 18) y = prev.y + 18;
-          placed.push({ right, y });
-          g.font = `500 14px ${FONT}`;
-          const width = g.measureText(SEQUENCES[i][0]).width;
-          const x = clamp(right ? p[0] + 12 : p[0] - 12 - width, 4, w - width - 4);
-          g.lineWidth = 5;
-          g.strokeStyle = '#0b0d0c';
-          g.strokeText(SEQUENCES[i][0], x, y);
-          label(g, SEQUENCES[i][0], x, y, { size: 14, align: 'left', color: i === pick ? INK : DIM });
-        });
+      g.font = `500 15px ${FONT}`;
+      const named = [...lit]
+        .map((i) => ({ name: SEQUENCES[i][0], i, p: at(i) }))
+        .sort((a, b) => a.p[1] - b.p[1]);
+      const widest = Math.max(...named.map(({ name }) => g.measureText(name).width));
+      const edge = Math.max(...named.map(({ p }) => p[0])) + 34;
+      const right = edge + widest < w;
+      const x = right ? edge : Math.max(widest, Math.min(...named.map(({ p }) => p[0])) - 34);
+      const middle = named.reduce((sum, { p }) => sum + p[1], 0) / named.length;
+      const top = clamp(middle - ((named.length - 1) / 2) * 26, 16, h - named.length * 26);
+      g.globalAlpha = 0.85;
+      g.fillStyle = '#0b0d0c';
+      g.fillRect(right ? x - 4 : x - widest - 4, top - 18, widest + 8, named.length * 26);
+      g.globalAlpha = 1;
+      named.forEach(({ name, i, p }, k) => {
+        const y = top + k * 26;
+        path(g, [p, [x + (right ? -8 : 8), y - 5]], LINE, 1);
+        label(g, name, x, y, { size: 15, align: right ? 'left' : 'right', color: i === pick ? accent : INK });
+        dot(g, ...p, i === pick ? 6 : 4.5, i === pick ? accent : INK);
+      });
     },
   };
 

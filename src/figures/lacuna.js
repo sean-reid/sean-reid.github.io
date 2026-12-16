@@ -103,6 +103,7 @@ function best(game) {
 
 export default ({ card }) => {
   let game = newGame();
+  for (let i = 0; i < 5; i++) game = extend(game, ...best(game));
   let picked = null;
   let scene = tally(game);
   const self = [newGame()];

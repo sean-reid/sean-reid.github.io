@@ -193,7 +193,7 @@ export default ({ card }) => {
     },
     read() {
       const [top] = rows();
-      return `${Math.round(top.share * 100)} in 100 die of ${top.name.toLowerCase()}`;
+      return `${Math.round(top.share * 100)} in 100 die of ${top.name[0].toLowerCase() + top.name.slice(1)}`;
     },
     draw(g, w, h, t, accent) {
       since ??= t;

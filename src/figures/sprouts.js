@@ -1,4 +1,4 @@
-import { DIM, INK, TAU, dot, mix, path, rnd } from './kit/draw.js';
+import { DIM, INK, TAU, dot, mix, path, rnd, many } from './kit/draw.js';
 
 export const about = {
   label: 'A game of Sprouts: spots joined by drawn curves, each curve carrying a new spot',
@@ -176,6 +176,13 @@ export default ({ card }) => {
   let pen = null;
   let note = '';
   if (card) while (bot(game));
+  else {
+    const [a, b] = game.spots.map((s) => s.p);
+    const bow = (depth) =>
+      many(24, (u) => [mix(a[0], b[0], u), mix(a[1], b[1], u) + depth * Math.sin(u * Math.PI)]);
+    play(game, 0, 1, bow(-90));
+    play(game, 0, 1, bow(90));
+  }
   const scale = (w, h) => Math.min(w / W, h / H);
   const toBoard = (x, y, w, h) => [(x - w / 2) / scale(w, h) + W / 2, (y - h / 2) / scale(w, h) + H / 2];
   const lives = () => game.spots.reduce((n, s) => n + s.lives, 0);
@@ -183,8 +190,9 @@ export default ({ card }) => {
     drag: true,
     set(id, value) {
       note = '';
+      const fresh = id === 'again' || (id === 'spots' && count !== Number(value));
       if (id === 'spots') count = Number(value);
-      if (id === 'spots' || id === 'again') game = newGame(count);
+      if (fresh) game = newGame(count);
       if (id === 'move') bot(game);
     },
     point(kind, x, y, w, h) {

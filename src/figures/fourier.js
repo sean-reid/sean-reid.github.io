@@ -1,15 +1,14 @@
-import { DIM, LINE, label } from './kit/draw.js';
+import { LINE, mix } from './kit/draw.js';
 
 const N = 64;
 
 export const about = {
-  label:
-    'Two small shapes and a third picture built from the Fourier amplitude of one and the phase of the other',
+  label: 'Two small pictures whose Fourier amplitudes are pushed toward their average',
   caption:
-    'The third picture takes the strength of every wave from one shape and its timing from the other. It looks like the shape that supplies the phase.',
+    'A picture is a sum of waves, each with a strength and a position. The slider moves the strengths of both pictures toward one shared average, and each keeps its own positions. Swap trades the positions.',
   controls: [
-    { id: 'amplitude', type: 'choice', label: 'Amplitude from', options: ['A', 'B'], value: 'A' },
-    { id: 'phase', type: 'range', label: 'Phase from B, percent', min: 0, max: 100, value: 90 },
+    { id: 'shared', type: 'range', label: 'Shared amplitude, percent', min: 0, max: 100, value: 60 },
+    { id: 'swap', type: 'button', label: 'Swap phases' },
   ],
 };
 
@@ -102,36 +101,30 @@ export default ({ card }) => {
     fft2(re, im);
     return { re, im };
   });
-  let source = 0;
-  let blend = 0.9;
-  let result = null;
+  const size2 = N * N;
+  const amplitude = spectra.map(({ re, im }) => Float64Array.from(re, (x, i) => Math.hypot(x, im[i])));
+  let shared = 0.6;
+  let swapped = false;
+  let pictures;
   let canvases = null;
 
-  const combine = () => {
-    const amp = spectra[source];
-    const [re, im] = [new Float64Array(N * N), new Float64Array(N * N)];
-    for (let k = 0; k < N * N; k++) {
-      const unit = (s) => {
-        const m = Math.hypot(spectra[s].re[k], spectra[s].im[k]) || 1;
-        return [spectra[s].re[k] / m, spectra[s].im[k] / m];
-      };
-      const [ar, ai] = unit(0);
-      const [br, bi] = unit(1);
-      let [ur, ui] = [(1 - blend) * ar + blend * br, (1 - blend) * ai + blend * bi];
-      const m = Math.hypot(ur, ui);
-      [ur, ui] = m > 1e-9 ? [ur / m, ui / m] : [ar, ai];
-      const a = Math.hypot(amp.re[k], amp.im[k]);
-      [re[k], im[k]] = [a * ur, a * ui];
-    }
-    fft2(re, im, true);
-    result = re;
+  const build = () => {
+    pictures = [0, 1].map((own) => {
+      const phase = swapped ? 1 - own : own;
+      const [re, im] = [new Float64Array(size2), new Float64Array(size2)];
+      for (let i = 0; i < size2; i++) {
+        const mean = (amplitude[0][i] + amplitude[1][i]) / 2;
+        const scale = mix(amplitude[own][i], mean, shared) / (amplitude[phase][i] || 1);
+        [re[i], im[i]] = [spectra[phase].re[i] * scale, spectra[phase].im[i] * scale];
+      }
+      fft2(re, im, true);
+      return re;
+    });
   };
-  combine();
+  build();
 
   const paint = (index, pixels) => {
-    canvases ??= [0, 1, 2].map(() =>
-      Object.assign(document.createElement('canvas'), { width: N, height: N }),
-    );
+    canvases ??= [0, 1].map(() => Object.assign(document.createElement('canvas'), { width: N, height: N }));
     const [lo, hi] = [Math.min(...pixels), Math.max(...pixels)];
     const g = canvases[index].getContext('2d');
     const data = g.createImageData(N, N);
@@ -144,63 +137,31 @@ export default ({ card }) => {
 
   return {
     set(id, value) {
-      if (id === 'amplitude') source = value === 'B' ? 1 : 0;
-      else blend = value / 100;
-      combine();
+      if (id === 'shared') shared = value / 100;
+      else swapped = !swapped;
+      build();
     },
     read() {
-      const [a, b] = [pearson(result, shapes[0]), pearson(result, shapes[1])];
-      return `The result matches A at ${a.toFixed(2)} and B at ${b.toFixed(2)}`;
+      const match = pictures.map((p) => shapes.map((s) => pearson(p, s)));
+      const closest = match.map(([a, b]) => (a > b ? 'triangle' : 'ring'));
+      return `The left picture is closest to the ${closest[0]}, at ${Math.max(...match[0]).toFixed(2)}, and the right to the ${closest[1]}, at ${Math.max(...match[1]).toFixed(2)}`;
     },
     draw(g, w, h, t, accent) {
       if (card) {
-        blend = 0.5 - 0.5 * Math.cos(t * 0.6);
-        combine();
+        shared = 0.5 - 0.5 * Math.cos(t * 0.6);
+        build();
       }
-      paint(0, shapes[0]);
-      paint(1, shapes[1]);
-      paint(2, result);
-      const wide = w >= 600 || card;
-      const size = card
-        ? Math.min(w * 0.3, h * 0.7)
-        : wide
-          ? Math.min((w - 40) / 3, h - 90)
-          : Math.min((w - 20) / 2, (h - 90) / 2);
-      const gap = (w - 3 * size) / 4;
-      const spots = wide
-        ? [
-            [gap, (h - size - 50) / 2],
-            [2 * gap + size, (h - size - 50) / 2],
-            [3 * gap + 2 * size, (h - size - 50) / 2],
-          ]
-        : [
-            [(w - 2 * size) / 3, 4],
-            [((w - 2 * size) / 3) * 2 + size, 4],
-            [(w - size) / 2, size + 56],
-          ];
-      const names = ['A', 'B', 'Result'];
-      g.imageSmoothingEnabled = true;
-      spots.forEach(([x, y], i) => {
+      const gap = card ? 14 : 24;
+      const size = Math.min((w - gap) / 2, h - 8);
+      pictures.forEach((pixels, i) => {
+        paint(i, pixels);
+        const x = w / 2 + (i ? gap / 2 : -gap / 2 - size);
+        const y = (h - size) / 2;
+        g.imageSmoothingEnabled = true;
         g.drawImage(canvases[i], x, y, size, size);
-        g.strokeStyle = i === 2 ? accent : LINE;
-        g.lineWidth = i === 2 ? 2 : 1;
-        g.strokeRect(x - 0.5, y - 0.5, size + 1, size + 1);
-        if (card) return;
-        label(g, names[i], x + size / 2, y + size + 22, { size: 16 });
-        const tag =
-          i === 2
-            ? ''
-            : [
-                source === i ? 'amplitude' : '',
-                blend < 1 && i === 0
-                  ? `phase ${Math.round((1 - blend) * 100)}%`
-                  : blend > 0 && i === 1
-                    ? `phase ${Math.round(blend * 100)}%`
-                    : '',
-              ]
-                .filter(Boolean)
-                .join(', ');
-        if (tag) label(g, tag, x + size / 2, y + size + 42, { size: 14, color: DIM });
+        g.strokeStyle = swapped ? accent : LINE;
+        g.lineWidth = swapped ? 2 : 1;
+        g.strokeRect(x, y, size, size);
       });
     },
   };
