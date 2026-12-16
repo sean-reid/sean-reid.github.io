@@ -1,4 +1,4 @@
-import { TAU, INK, DIM, still, rnd, mix, ease, label, dot, path } from './kit/draw.js';
+import { TAU, INK, DIM, FONT, still, rnd, many, ease, label, dot, path } from './kit/draw.js';
 
 /* From Webster's Revised Unabridged Dictionary (1913): part of a definition, and the word in it to follow. */
 const WEBSTER = {
@@ -78,41 +78,37 @@ export default ({ card }) => {
       const step = Math.min(h / 4.2, 110);
       const x = (i) => w / 2 + (i % 2 ? 1 : -1) * Math.min(w * 0.2, 170);
       const y = (i) => h / 2 + (i - (chain.length - 1) / 2) * step * 1.15;
-      const curve = (from, to, reach, u) => {
-        const side = from[0] < to[0] ? 1 : -1;
-        const mid = reach
-          ? [from[0] + reach, (from[1] + to[1]) / 2]
-          : [mix(from[0], to[0], 0.5) + side * 30, from[1]];
-        const pts = Array.from({ length: 25 }, (_, i) => {
-          const s = (i / 24) * u;
-          return [0, 1].map((k) => (1 - s) ** 2 * from[k] + 2 * s * (1 - s) * mid[k] + s * s * to[k]);
-        });
+      g.font = `500 ${size}px ${FONT}`;
+      const spots = chain.map((word, i) => ({ x: x(i), y: y(i), half: g.measureText(word).width / 2 }));
+      const covers = (spot, [px, py]) =>
+        Math.abs(px - spot.x) < spot.half + 14 &&
+        py > spot.y - size * 0.8 - 12 &&
+        py < spot.y + size * 0.25 + 12;
+      /* Every arrow bends to the left of its direction, so a loop stays open in the middle. */
+      const arrow = (from, to, u) => {
+        const a = [from.x, from.y - size * 0.3];
+        const b = [to.x, to.y - size * 0.3];
+        const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+        const mid = [(a[0] + b[0]) / 2 + dy * 0.45, (a[1] + b[1]) / 2 - dx * 0.45];
+        const clear = many(160, (s) =>
+          [0, 1].map((k) => (1 - s) ** 2 * a[k] + 2 * s * (1 - s) * mid[k] + s * s * b[k]),
+        ).filter((q) => !covers(from, q) && !covers(to, q));
+        const pts = clear.slice(0, Math.max(8, Math.ceil(clear.length * u)));
         path(g, pts, accent, 2);
-        const [[ax, ay], [bx, by]] = [pts.at(-2), pts.at(-1)];
-        const turn = Math.atan2(by - ay, bx - ax);
-        path(
-          g,
-          [2.6, 0, -2.6].map((d) =>
-            d ? [bx + 10 * Math.cos(turn + d), by + 10 * Math.sin(turn + d)] : [bx, by],
-          ),
-          accent,
-          2,
-        );
+        const [tip, before] = [pts.at(-1), pts.at(-8)];
+        const turn = Math.atan2(tip[1] - before[1], tip[0] - before[0]);
+        const barb = (d) => [tip[0] + 11 * Math.cos(turn + d), tip[1] + 11 * Math.sin(turn + d)];
+        path(g, [barb(2.6), tip, barb(-2.6)], accent, 2);
       };
-      for (let i = 1; i < chain.length; i++) {
-        const u = i === chain.length - 1 && back === null ? grow : 1;
-        curve([x(i - 1), y(i - 1) + 16], [x(i), y(i) - size], 0, u);
-      }
+      spots
+        .slice(1)
+        .forEach((spot, i) => arrow(spots[i], spot, i === spots.length - 2 && back === null ? grow : 1));
+      if (back !== null) arrow(spots.at(-1), spots[back], grow);
       chain.forEach((word, i) => {
         g.globalAlpha = i && i === chain.length - 1 && back === null ? grow : 1;
         label(g, word, x(i), y(i), { size, color: INK });
         g.globalAlpha = 1;
       });
-      if (back !== null) {
-        const last = chain.length - 1;
-        const edge = (i) => [x(i) - size * chain[i].length * 0.27 - 12, y(i) - size * 0.3];
-        curve(edge(last), edge(back), -Math.min(w * 0.3, 190), grow);
-      }
     },
   };
 };
