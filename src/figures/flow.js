@@ -1,4 +1,4 @@
-import { DIM, FONT, INK, LINE, clamp, dot, label, path } from './kit/draw.js';
+import { DIM, FONT, INK, LINE, clamp, dot, label, path, still } from './kit/draw.js';
 
 export const about = {
   height: 300,
@@ -36,7 +36,8 @@ const split = (word) => {
 
 export default ({ card }) => {
   let target = 650;
-  let elapsed = 0;
+  const lead = still ? 0 : 0.6;
+  let elapsed = -lead;
   let last = null;
   let at = 0;
   let size = 0;
@@ -59,19 +60,21 @@ export default ({ card }) => {
         const keep = wordAt(elapsed);
         target = value;
         plan();
-        elapsed = starts[keep];
-      } else if (id === 'restart') elapsed = 0;
-      else elapsed = starts[Math.min(wordAt(elapsed) + 1, WORDS.length - 1)];
+        if (elapsed >= 0) elapsed = starts[keep];
+      } else if (id === 'restart') elapsed = -lead;
+      else elapsed = elapsed < 0 ? 0 : starts[Math.min(wordAt(elapsed) + 1, WORDS.length - 1)];
     },
     read() {
-      return `${Math.round(speed(at, target))} words a minute, word ${at + 1} of ${WORDS.length}`;
+      return elapsed < 0
+        ? `Starting at ${START} words a minute`
+        : `${Math.round(speed(at, target))} words a minute, word ${at + 1} of ${WORDS.length}`;
     },
     draw(g, w, h, t, accent) {
       if (last !== null) elapsed += clamp(t - last, 0, 0.1);
       last = t;
       const end = starts.at(-1) + 60 / target;
-      if (card && elapsed > end + 1.5) elapsed = 0;
-      at = wordAt(Math.min(elapsed, end));
+      if (card && elapsed > end + 1.5) elapsed = -lead;
+      at = wordAt(clamp(elapsed, 0, end));
       const [left, pivot, right] = split(WORDS[at]);
       if (sizedFor !== w) {
         g.font = `500 100px ${FONT}`;
@@ -89,12 +92,13 @@ export default ({ card }) => {
       const wordY = card ? h * 0.42 : h * 0.4;
       g.font = `500 ${size}px ${FONT}`;
       const half = g.measureText(pivot || 'm').width / 2;
-      const ticks = size * 0.95;
+      const drawn = elapsed < 0 ? 1 + elapsed / lead : 1;
+      const [above, below] = [size * 0.75 + size * 0.2 * drawn, size * 0.3 + size * 0.3 * drawn];
       path(
         g,
         [
-          [cx, wordY - ticks],
           [cx, wordY - size * 0.75],
+          [cx, wordY - above],
         ],
         LINE,
         1.5,
@@ -103,14 +107,16 @@ export default ({ card }) => {
         g,
         [
           [cx, wordY + size * 0.3],
-          [cx, wordY + size * 0.3 + ticks * 0.3],
+          [cx, wordY + below],
         ],
         LINE,
         1.5,
       );
-      label(g, left, cx - half, wordY, { size, align: 'right' });
-      label(g, pivot, cx, wordY, { size, color: accent });
-      label(g, right, cx + half, wordY, { size, align: 'left' });
+      if (elapsed >= 0) {
+        label(g, left, cx - half, wordY, { size, align: 'right' });
+        label(g, pivot, cx, wordY, { size, color: accent });
+        label(g, right, cx + half, wordY, { size, align: 'left' });
+      }
       const [x0, x1] = [card ? 14 : 20, w - (card ? 14 : 20)];
       const [top, bottom] = [h * 0.7, h * 0.92];
       const spot = (i) => [

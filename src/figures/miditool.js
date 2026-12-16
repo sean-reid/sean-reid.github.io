@@ -1,4 +1,4 @@
-import { DIM, INK, LINE, clamp, dot, label, path, still } from './kit/draw.js';
+import { DIM, INK, LINE, dot, label, path, ring, still } from './kit/draw.js';
 import { createPlayer } from './kit/sound.js';
 
 export const about = {
@@ -150,6 +150,11 @@ export default ({ card }) => {
         );
         dot(g, px, py, (card ? 4 : 8) * (0.6 + e.level * 0.4), sounding ? accent : INK);
         if (sounding) dot(g, px, top + (card ? 6 : 12), card ? 2.5 : 5, accent);
+        if (sounding) {
+          g.globalAlpha = 1 - (since - e.at) / 0.45;
+          ring(g, px, py, (card ? 6 : 12) + (since - e.at) * (card ? 12 : 24), accent, 1.4);
+          g.globalAlpha = 1;
+        }
         if (!card && pair) {
           const left = px < places.find(([, , o]) => o !== e)[0];
           label(g, name(e.key), px + (left ? -14 : 14), py + 5, {
