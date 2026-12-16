@@ -24,7 +24,7 @@ src/components/  Figures and search
 src/styles/      Site and post styles
 public/          Files served as they are: images, favicons, CNAME
 tests/           Playwright tests
-scripts/         check-site.js: links and images in dist/; screenshot.cjs: captures of live projects
+scripts/         check-site.js: links and images in dist/
 ```
 
 ## Add a project
@@ -32,7 +32,6 @@ scripts/         check-site.js: links and images in dist/; screenshot.cjs: captu
 1. Write the article in `src/posts/<slug>.html`. Math goes between `\(` and `\)`, or `\[` and `\]`, and is typeset during the build.
 2. Add an entry to `src/data/posts.json`.
 3. Draw it in `src/figures/<slug>.js`. The module draws the card on the projects page and the interactive figure in the post; `src/figures/kakeya.js` is a short example.
-4. For a link preview, add the site to `scripts/screenshot.cjs` and run `npm run screenshot -- <slug>`. It needs `cwebp` on the path.
 
 A post with a `flagship` field opens on its drawing, and takes its figures from comments in the article: `<!-- play name -->` for `src/figures/name.js`, `<!-- scrolly name -->` for `src/figures/scrolly/name.js`.
 
