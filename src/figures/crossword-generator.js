@@ -87,7 +87,7 @@ const replay = (events, n) => {
 export default ({ card }) => {
   let round = 0;
   let events = search(SEEDS[0]);
-  let at = 0;
+  let at = card ? 0 : Math.min(7, events.length);
   let running = false;
   let carry = 0;
   let last = null;

@@ -235,6 +235,7 @@ export default ({ card }) => {
       source = id === 'example' ? EXAMPLES[value] : value;
       typed = id === 'source';
     },
+    values: () => ({ source }),
     read() {
       const { tree, balanced } = parse(source);
       if (!balanced) return 'A brace is not closed';

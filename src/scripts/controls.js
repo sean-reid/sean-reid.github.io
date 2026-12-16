@@ -7,15 +7,26 @@ export function wire(root, set, change) {
       continue;
     }
     const value = () => (control.type === 'range' ? Number(control.value) : control.value);
-    const show = () => {
+    const print = () => {
       const out = root.querySelector(`output[for="${control.id}"]`);
       if (out) out.textContent = control.value;
     };
     control.addEventListener('input', () => {
-      show();
+      print();
       change(id, value());
     });
     if (control.type !== 'radio' || control.checked) set(id, value());
-    show();
+    print();
+  }
+}
+
+/* Moves controls to values the figure has changed by itself. */
+export function show(root, values) {
+  for (const [id, value] of Object.entries(values)) {
+    const control = root.querySelector(`[data-control="${id}"]`);
+    if (!control || control.value === String(value)) continue;
+    control.value = value;
+    const out = root.querySelector(`output[for="${control.id}"]`);
+    if (out) out.textContent = control.value;
   }
 }

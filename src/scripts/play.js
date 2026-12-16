@@ -1,5 +1,5 @@
 import { canvas } from '../figures/kit/draw.js';
-import { wire } from './controls.js';
+import { show, wire } from './controls.js';
 
 const modules = import.meta.glob('../figures/*.js');
 
@@ -15,6 +15,7 @@ for (const root of document.querySelectorAll('[data-play]')) {
     const read = () => {
       const text = figure.read?.() ?? '';
       if (readout.textContent !== text) readout.textContent = text;
+      if (figure.values) show(root, figure.values());
     };
     const change = (id, value) => {
       figure.set?.(id, value);

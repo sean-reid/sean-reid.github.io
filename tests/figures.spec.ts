@@ -94,3 +94,12 @@ for (const { slug, last } of [
     expect(errors).toEqual([]);
   });
 }
+
+test('a figure that changes its own state moves its controls', async ({ page }) => {
+  await page.goto('/blog/latex-preview.html');
+  await page.getByLabel('Euler').check({ force: true });
+  await expect(page.getByLabel('Formula')).toHaveValue(/e\^/);
+  await page.goto('/blog/antipodal.html');
+  await page.getByRole('button', { name: 'Find the equal pair' }).click();
+  await expect(page.getByRole('slider')).not.toHaveValue('25');
+});

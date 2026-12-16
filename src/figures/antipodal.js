@@ -37,6 +37,7 @@ export default ({ card }) => {
         search = null;
       } else search = { since: null };
     },
+    values: () => ({ turn: Math.round((angle * 180) / Math.PI) }),
     read() {
       const [a, b] = [temperature(angle), temperature(angle + Math.PI)];
       return Math.abs(a - b) < 0.05
