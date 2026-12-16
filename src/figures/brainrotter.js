@@ -173,7 +173,8 @@ export default ({ card }) => {
         const [x, y] = place(node);
         if (node.kids) {
           node.kids.forEach((kid) => {
-            if (at + 1 < reveal) path(g, [[x, y], [x, place(kid)[1]], place(kid)], LINE, 1.2);
+            if (at + 1 < reveal)
+              path(g, [[x, y], [x, place(kid)[1]], place(kid)], card ? DIM : LINE, card ? 1.4 : 1.2);
             render(kid);
           });
           if (at < reveal) dot(g, x, y, card ? 2.5 : 3.5, INK);

@@ -144,7 +144,6 @@ const AUDIENCE = [
   'engineers',
   'teams',
 ];
-const SUFFIXES = ['Labs', 'Systems', 'Technologies', 'Dynamics', 'Works', 'Networks', 'Studio', 'Protocol'];
 
 const hash32 = (n) => {
   let x = (n ^ 0x9e3779b9) >>> 0;
@@ -167,7 +166,6 @@ function locate(now) {
 
 const plural = (w) =>
   /(s|x|ch|sh)$/.test(w) ? `${w}es` : /[^aeiou]y$/.test(w) ? `${w.slice(0, -1)}ies` : `${w}s`;
-const third = (w) => plural(w);
 const gerund = (w) =>
   /e$/.test(w)
     ? `${w.slice(0, -1)}ing`
@@ -186,7 +184,7 @@ function sentence(index, line) {
     nounPlural: () => plural(rng.pick(topic.nouns)),
     adjective: () => rng.pick(topic.adjectives),
     verb: () => rng.pick(topic.verbs),
-    verbs: () => third(rng.pick(topic.verbs)),
+    verbs: () => plural(rng.pick(topic.verbs)),
     verbing: () => gerund(rng.pick(topic.verbs)),
     audience: () => rng.pick(AUDIENCE),
     buzzphrase: () => rng.pick(topic.buzzphrases),
@@ -214,20 +212,16 @@ export default ({ card }) => {
   let shift = 0;
   const now = () => Date.now() + shift * 60000;
   return {
-    set(id, value) {
-      shift = value;
-    },
+    set: (id, value) => (shift = value),
     read() {
       const m = moment(now());
-      return m.line
-        ? `Scene ${m.index.toLocaleString('en-US')}, line ${m.line}`
-        : `Scene ${m.index.toLocaleString('en-US')}`;
+      return `Scene ${m.index.toLocaleString('en-US')}${m.line ? `, line ${m.line}` : ''}`;
     },
     draw(g, w, h, t, accent) {
       const frame = now();
       const rowHeight = h / 3;
       const small = w < 500;
-      const size = card ? 0 : small ? 15 : 20;
+      const size = small ? 15 : 20;
       CITIES.forEach(([city, hours], row) => {
         const m = moment(frame);
         const top = row * rowHeight;
@@ -253,8 +247,7 @@ export default ({ card }) => {
         g.stroke();
         if (card) {
           const words = m.text.split(' ');
-          let x = 56;
-          let y = cy - 8;
+          let [x, y] = [56, cy - 8];
           for (const word of words) {
             const span = word.length * 4.2;
             if (x + span > w - 10) ((x = 56), (y += 10));
