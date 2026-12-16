@@ -1,0 +1,14 @@
+<p>I usually design a piece of work with a coding agent first, then leave it to build. For a long time that meant leaving a laptop open for hours, which was inconvenient and could get expensive. Relay runs the same work in the cloud, under a budget, and I can close the laptop.</p>
+<!-- scrolly relay-run -->
+<h2>Small tasks, small models</h2>
+<p>When a task is scoped tightly enough, a very small model can do most of it, for very little money. Each task names the size of model it gets. One that keeps failing can be allowed to move up to a larger model, once, paid for from a separate pool.</p>
+<p>The best run so far was on the Lean proof of <a href="/blog/presburger-powers.html">my Presburger paper</a>. It used only the smallest model, cost about a dollar and took about ten minutes.</p>
+<h2>It can't overspend</h2>
+<p>Before a request goes out, the gateway sets aside the most it could cost. If the task, the run or the month can't cover that, the request isn't sent.</p>
+<!-- play hold -->
+<h2>Checks the agent can't touch</h2>
+<p>An agent doesn't get to say it's finished. Relay takes its commit, refuses it if it touches a file the task wasn't given, and runs each check in a new container. Some tests can be hidden, added only when the check runs, so the agent can't write code to fit them.</p>
+<p>For a Lean proof the statement is fixed before the work starts. One container compiles the proof and writes it out as text. A second confirms that the statement hasn't changed and that only permitted axioms are used, then replays the proof in an independent kernel.</p>
+<h2>What I still do</h2>
+<p>If a task gets stuck, it sends a question to my phone. Finished tasks are put on one branch without me. The whole piece of work comes to me once, as a pull request, and I review and merge it.</p>
+<p>It runs on a laptop with Docker, or in your own AWS account for about $6 a month when idle and 7 cents an hour while it works, plus the model.</p>

@@ -1,0 +1,23 @@
+<h2>What kind of sentence</h2>
+<p>Here is one. Pick a distance. Then there is a power of 3 after which every power of 3 is farther than that from every power of 2.</p>
+<p>"There is" is the first block of quantifiers, written ∃. "Every" is the second, written ∀. Nothing else is needed except order, addition and the two lists of powers.</p>
+<!-- play distance -->
+<p>This sentence is true at every distance. The question is whether one procedure could take any sentence of this shape and always answer correctly, true or false. The paper proves that no procedure can.</p>
+<h2>Where the impossibility comes from</h2>
+<p>Some computer programs stop and some run forever, and no procedure can tell which for every program. That already holds for <button class="term" popovertarget="counter">programs whose only memory is two counters</button>. Here is a small one that does stop.</p>
+<!-- play counters -->
+<p>The proof turns any such program into an ∃∀ sentence that is true exactly when the program stops. A procedure that decided the sentences would then decide the programs too. What remains is to find somewhere among the powers of 2 and 3 to write the record down.</p>
+<!-- scrolly presburger-orbit -->
+<h2>What the sentence says</h2>
+<p>The ∃ block names two powers of 3, where the run begins and where it ends. The ∀ block checks every power between them: the last carries the halting state, the first is one step after the start, and each of the others follows its predecessor by one step of the machine.</p>
+<p class="key">The sentence is true exactly when the machine halts, and no algorithm decides that for every machine.</p>
+<p>The hard direction is building the chain without accidents. No other power in between may carry a valid code by chance, and lower bounds for <button class="term" popovertarget="logs">linear forms in logarithms</button> are what keep them out. This was the part that took me longest to understand. It rests on deep results in transcendental number theory, from Baker and Matveev.</p>
+<h2>Where the boundary is</h2>
+<p>Karimov, Luca, Nieuwveld, Ouaknine and Worrell proved that sentences with a single existential block are decidable and that three alternating blocks are undecidable. They left two blocks open. With this result the line falls between one block and two.</p>
+<p>It can probably be drawn more finely. Some classes of two-block sentences may still be decidable, and I'd like to know which.</p>
+<h2>How it started</h2>
+<p>I was enrolled through Open University at San Jose State, taking an introduction to proofs, my first class in ten years. Alongside it I did an independent study with Jesse Geneson, who suggested carving out a small piece of logic and trying to prove it decidable or undecidable. The proof on paper came first and took a semester.</p>
+<h2>The formal proof</h2>
+<p>The theorem is also formalized in Lean 4. Three results that the paper cites, and that Mathlib doesn't have, enter as hypotheses: the bound that rests on Matveev's theorem, Minsky's reduction to two-counter machines, and the decidability of the existential theory. The formalization came out of a <a href="/blog/relay.html">relay</a> run.</p>
+<div popover id="counter" class="define"><b>Two-counter machine</b>A program whose only memory is two whole-number counters. Each instruction adds one to a counter, or subtracts one if it isn't zero, and then jumps. No algorithm decides which of these programs halt.</div>
+<div popover id="logs" class="define"><b>Linear forms in logarithms</b>Expressions like k ln 2 − n ln 3 + ln r, with whole numbers k and n. Matveev's theorem says how close to zero one can be when it isn't zero.</div>

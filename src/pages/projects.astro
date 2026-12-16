@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Figure from '../components/Figure.astro';
+import site from '../data/site.json';
+import { all } from '../lib/posts';
+---
+<Base title="Projects" description={site.description}>
+  <header class="wrap top">
+    <h1>Projects</h1>
+    <button type="button" class="pill" data-random>Random</button>
+  </header>
+  <div class="wrap">
+    {site.groups.map((g) => (
+      <section id={g.id} style={`--accent:${g.accent}`}>
+        <h2>{g.label}</h2>
+        <ul>
+          {all.filter((p) => p.group === g.id).map((p) => (
+            <li><a href={p.href}><Figure name={p.slug} accent={p.accent} /><b>{p.name}</b><span>{p.desc}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<script>import '../scripts/random.js';</script>
+
+<style>
+  .top { padding-block: 64px 40px; display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+  section { padding-bottom: 72px; }
+  h2 { margin-bottom: 28px; color: var(--accent); }
+  ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 32px; }
+  a { display: block; text-decoration: none; line-height: 1.45; }
+  a :global(canvas) { height: 160px; margin-bottom: 14px; }
+  b { font-weight: 500; display: block; }
+  span { color: var(--mid); font-size: 16px; }
+  a:hover b { color: var(--accent); }
+  @media (max-width: 900px) {
+    ul { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
+    a :global(canvas) { height: 130px; }
+  }
+</style>

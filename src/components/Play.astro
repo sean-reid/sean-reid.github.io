@@ -1,0 +1,26 @@
+---
+import Controls, { type Control } from './Controls.astro';
+
+interface About { label: string; caption: string; controls?: Control[]; height?: number }
+interface Props { name: string; accent: string }
+
+const { name, accent } = Astro.props;
+const modules = import.meta.glob<{ about?: About }>('../figures/*.js', { eager: true });
+const about = modules[`../figures/${name}.js`]?.about;
+if (!about) throw new Error(`src/figures/${name}.js has no about`);
+const { label, caption, controls = [], height = 420 } = about;
+---
+<figure class="play" data-play={name} data-accent={accent} style={`--height:${height}px`}>
+  <canvas role="img" aria-label={label}></canvas>
+  <p role="status"></p>
+  {controls.length > 0 && <Controls name={name} controls={controls} />}
+  <figcaption>{caption}</figcaption>
+</figure>
+<script>import '../scripts/play.js';</script>
+
+<style>
+  .play { position: relative; left: 50%; width: min(920px, 100vw - 40px); transform: translateX(-50%); font-family: var(--sans); }
+  canvas { height: min(var(--height), 120vw); }
+  [role='status'] { margin: 18px 0 0; min-height: 1.4em; font: 500 clamp(19px, 2.2vw, 25px)/1.35 var(--sans); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+  figcaption { margin-top: 18px; max-width: 64ch; font-size: 16px; line-height: 1.5; color: var(--mid); }
+</style>

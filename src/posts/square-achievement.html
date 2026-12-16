@@ -1,0 +1,17 @@
+<h2>The game</h2>
+<p>Two players take turns placing stones on an n × n grid. The first to hold all four corners of an upright square wins, whatever its size. If the board fills with no such square, the game is a draw.</p>
+<!-- play square-game -->
+<p>Martin Erickson posed the game and asked who wins. Up to 4 × 4 it is a draw. Every board from 5 × 5 up is a win for the first player.</p>
+<h2>One shape does the work</h2>
+<p>Take a stone and the four points at the same distance from it, above, below, left and right. The paper calls this a plus. Each arm the first player adds makes three corners of a square, so the second player has to answer it at the fourth.</p>
+<!-- play plus -->
+<p>From 6 × 6 up, the second player chooses freely only twice. Every reply after that is forced, and the fight stays in one corner of the board, which is why the same strategy works however large the board is.</p>
+<h2>What was known</h2>
+<p>In 2010 Sirgedas suggested this shape on <a href="https://mathoverflow.net/a/33619">MathOverflow</a>, calling it a cross, worked out some replies on the 7 × 7 board, and guessed that 5 × 5 was a draw. A <a href="https://arxiv.org/abs/1109.2341">computer search</a> by Jenrich showed that 3 × 3 and 4 × 4 are draws and that 5 × 5 is a win. Bacher and Eliahou's theorem on two-colored grids settles 15 × 15 and up, without giving a strategy. While I was working on this, Adler announced computer searches for the sizes between, 6 to 14.</p>
+<p class="key">For every board from 6 × 6 up, one rule wins, and it fits in a paragraph.</p>
+<p>The rule opens at the same point every time and plays a fixed second move, with a few exceptions. After the second reply it looks for the shortest way to finish a plus of side 1 or 2, using at most three forcing moves to prepare it. Then it plays that line to the end.</p>
+<h2>From one board to all of them</h2>
+<p>Because the replies are forced, only the second player's first two moves are free. That makes one board a finite check, and it was run on every size from 6 to 17. Larger boards reduce to a single run at 23 × 23: a stone played far from the corner can matter only through one point, and the rule never forces a reply there.</p>
+<p>The 5 × 5 board has its own strategy table. All of it is formalized in Lean 4, and the theorem is about the rule's own moves, so it says this strategy wins and not only that some strategy does.</p>
+<h2>How I got there</h2>
+<p>I played it many times with my friend Nicholas Tan to get a feel for it. Reading the cross answer afterward, I could see how it might start a complete solution, since forcing moves keep play in one corner.</p>

@@ -1,0 +1,24 @@
+.post { width: min(680px, 100% - 40px); margin-inline: auto; padding-block: 56px 110px; }
+.post h1 { font-size: clamp(38px, 5.4vw, 64px); margin-block: 8px 36px; }
+.post > .subject { font: 500 17px/1.6 var(--sans); }
+.post p { margin-block: 0 18px; }
+.post .play { margin-block: 0 44px; }
+.post code { padding: 0.12em 0.36em; border-radius: 4px; background: #1c201d; font-size: 0.84em; overflow-wrap: anywhere; }
+.post ul:not(.facts), .post ol { margin-bottom: 18px; padding-left: 24px; list-style: disc; }
+.post ol { list-style: decimal; }
+.post .katex-display { overflow: auto hidden; padding-block: 4px; }
+.post .quiet-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 32px; font: 17px/1.5 var(--sans); }
+.post .quiet-links a { display: inline-flex; min-height: 44px; align-items: center; }
+
+.post .facts { margin-block: 28px; font: 17px/1.5 var(--sans); }
+.post .facts li { display: flex; gap: 16px; padding-block: 3px; border-top: 1px solid var(--line); align-items: center; }
+.post .facts a { display: inline-flex; min-height: 44px; align-items: center; overflow-wrap: anywhere; }
+.post .tag { flex: 0 0 92px; color: var(--mid); }
+.post.section { padding-block: 44px 28px; }
+.post.figure { padding-block: 20px; }
+.post.section > h2:first-child { margin-top: 0; }
+article > .post:last-child { padding-bottom: 110px; }
+.post .key { margin: 52px 0; padding-block: 32px; border-block: 1px solid var(--line); font-size: clamp(27px, 3.2vw, 38px); line-height: 1.28; color: var(--ink); text-wrap: balance; }
+.term { padding: 0; border: 0; border-bottom: 1px dotted var(--accent); background: none; color: inherit; cursor: pointer; }
+[popover].define { position: fixed; inset: auto 0 0; width: min(560px, 100%); margin: 0 auto; padding: 24px 28px 28px; border: 0; border-top: 3px solid var(--accent); background: #1a1e1b; color: var(--ink); font: 18px/1.55 var(--serif); }
+.define b { display: block; margin-bottom: 6px; font: 500 19px var(--sans); }

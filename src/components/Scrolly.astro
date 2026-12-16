@@ -1,0 +1,44 @@
+---
+import Controls, { type Control } from './Controls.astro';
+
+interface Step { title: string; text: string; controls?: Control[] }
+interface About { label: string; steps: Step[] }
+interface Props { name: string; accent: string }
+
+const { name, accent } = Astro.props;
+const modules = import.meta.glob<{ about: About }>('../figures/scrolly/*.js', { eager: true });
+const about = modules[`../figures/scrolly/${name}.js`]?.about;
+if (!about) throw new Error(`src/figures/scrolly/${name}.js has no about`);
+---
+<section class="scrolly" data-scrolly={name} data-accent={accent}>
+  <div class="stage"><canvas role="img" aria-label={about.label}></canvas></div>
+  <div class="steps">
+    {about.steps.map((s) => (
+      <div class="step">
+        <h2>{s.title}</h2>
+        <p set:html={s.text} />
+        {s.controls && <Controls name={name} controls={s.controls} />}
+      </div>
+    ))}
+  </div>
+</section>
+<script>import '../scripts/scrolly.js';</script>
+
+<style>
+  .scrolly { position: relative; font-family: var(--sans); }
+  .stage { position: sticky; top: 0; height: 100svh; }
+  .stage canvas { height: 100%; }
+  .steps { position: relative; width: min(1180px, 100% - 40px); margin: -100svh auto 0; padding: 34svh 0 44svh; pointer-events: none; }
+  .step { width: min(340px, 100%); margin-bottom: 58svh; pointer-events: auto; opacity: 0.22; transition: opacity 0.35s; }
+  .step:global(.on) { opacity: 1; }
+  .step:last-child { margin-bottom: 0; }
+  h2 { margin: 0 0 10px; font-size: 25px; }
+  .step p { font: 17px/1.6 var(--sans); color: var(--soft); }
+  @media (max-width: 760px) {
+    .steps { padding-top: 74svh; }
+    .step { width: 100%; margin-bottom: 62svh; padding: 20px; border-radius: 14px; background: rgb(19 22 20 / 0.94); }
+    h2 { font-size: 21px; }
+    .step p { font-size: 16px; line-height: 1.5; }
+  }
+  @media (prefers-reduced-motion: reduce) { .step { transition: none; } }
+</style>

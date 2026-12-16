@@ -1,0 +1,7 @@
+---
+interface Props { name: string; accent?: string }
+const { name, accent } = Astro.props;
+if (!import.meta.glob('../figures/*.js')[`../figures/${name}.js`]) throw new Error(`src/figures/${name}.js does not exist`);
+---
+<canvas data-figure={name} data-accent={accent} aria-hidden="true"></canvas>
+<script>import '../scripts/card.js';</script>

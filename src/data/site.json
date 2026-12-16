@@ -1,0 +1,104 @@
+{
+  "name": "Sean Reid",
+  "url": "https://seanre.id",
+  "description": "Side projects by Sean Reid: games, simulations, generative music, and some mathematics, most of it running in the browser.",
+  "bio": [
+    "I'm a software engineer with a math background. This site is where my side projects live."
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/sean-reid"
+    },
+    {
+      "label": "Mathstodon",
+      "href": "https://mathstodon.xyz/@seanreid"
+    },
+    {
+      "label": "Bandcamp",
+      "href": "https://seanmreid.bandcamp.com"
+    },
+    {
+      "label": "Poetry",
+      "href": "https://socrates-of-athens.github.io"
+    },
+    {
+      "label": "Coffee",
+      "href": "https://www.buymeacoffee.com/seanreid"
+    }
+  ],
+  "groups": [
+    {
+      "id": "math",
+      "label": "Math and physics",
+      "accent": "#ff6fa8"
+    },
+    {
+      "id": "games",
+      "label": "Games and puzzles",
+      "accent": "#b9a0ff"
+    },
+    {
+      "id": "music",
+      "label": "Music and audio",
+      "accent": "#ff9166"
+    },
+    {
+      "id": "text",
+      "label": "Text and images",
+      "accent": "#f0d264"
+    },
+    {
+      "id": "tools",
+      "label": "Tools and data",
+      "accent": "#7cc7ff"
+    },
+    {
+      "id": "silly",
+      "label": "Silliness",
+      "accent": "#5fe0c5"
+    }
+  ],
+  "featured": [
+    {
+      "figure": "relay",
+      "name": "relay",
+      "subject": "Tools",
+      "accent": "#7cc7ff",
+      "href": "/blog/relay.html",
+      "line": "Runs coding tasks and Lean proofs you have already scoped, in a sandbox, and comes back with a pull request."
+    },
+    {
+      "figure": "jamstream",
+      "name": "jamstream",
+      "subject": "Music",
+      "accent": "#ff9166",
+      "href": "/blog/jamstream.html",
+      "line": "Playing music together over the internet, on a server that rents itself for the evening and then deletes itself."
+    },
+    {
+      "figure": "ooooh",
+      "name": "ooooh",
+      "subject": "Voice",
+      "accent": "#d4f06a",
+      "href": "/blog/ooooh.html",
+      "line": "An iPhone app for thinking out loud with a patient listener."
+    },
+    {
+      "figure": "randomify",
+      "name": "randomify",
+      "subject": "Music",
+      "accent": "#5fe0c5",
+      "href": "/blog/randomify.html",
+      "line": "Draws one random song from a corpus built out of MusicBrainz and links it on eight streaming services."
+    },
+    {
+      "figure": "words",
+      "name": "words",
+      "subject": "Language",
+      "accent": "#f1f3ee",
+      "href": "/blog/words.html",
+      "line": "Dictionaries as graphs, with a link from each word in a definition to the word it defines."
+    }
+  ]
+}
